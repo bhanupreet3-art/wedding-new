@@ -124,6 +124,52 @@ document.getElementById("enter-site-btn").addEventListener("click", () => {
   dismissGate(true);
 });
 
+// Right-Side Designer Scroll Tab & Progress
+const railFill = document.getElementById("scroll-rail-fill");
+const scrollBadge = document.getElementById("scroll-active-badge");
+const scrollSteps = Array.from(document.querySelectorAll(".scroll-step"));
+const trackedTargets = [
+  { id: "story-start", name: "Intro" },
+  { id: "chapter-1", name: "01 Sagan" },
+  { id: "chapter-2", name: "02 Mehndi" },
+  { id: "chapter-3", name: "03 Gharoli" },
+  { id: "chapter-4", name: "04 Haldi" },
+  { id: "chapter-5", name: "05 Sehrabandi" },
+  { id: "chapter-6", name: "06 Baraat" },
+  { id: "chapter-7", name: "07 Anand Karaj" },
+  { id: "chapter-8", name: "08 Reception" },
+  { id: "guest-notes", name: "Live & Photos" },
+  { id: "blessings", name: "Blessings" },
+  { id: "rsvp-section", name: "Shagun & RSVP" },
+  { id: "families-section", name: "Families" }
+];
+
+function updateDesignerScrollTab() {
+  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+  const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
+  if (railFill) {
+    railFill.style.height = `${pct}%`;
+  }
+
+  const probeY = window.scrollY + window.innerHeight * 0.36;
+  let current = trackedTargets[0];
+  for (const item of trackedTargets) {
+    const el = document.getElementById(item.id);
+    if (el && el.offsetTop <= probeY) {
+      current = item;
+    }
+  }
+
+  if (scrollBadge && current) {
+    scrollBadge.textContent = current.name;
+  }
+
+  scrollSteps.forEach((step) => {
+    step.classList.toggle("active", current && step.dataset.target === current.id);
+  });
+}
+
+// Switch soundtrack as the person scrolls into or interacts with any function
 const audioChapters = document.querySelectorAll("[data-audio]");
 audioChapters.forEach((sec) => {
   sec.addEventListener("pointerdown", () => {
@@ -158,11 +204,13 @@ let scrollRaf = null;
 window.addEventListener("scroll", () => {
   if (!scrollRaf) {
     scrollRaf = requestAnimationFrame(() => {
+      updateDesignerScrollTab();
       pickMostCenteredChapter();
       scrollRaf = null;
     });
   }
 }, { passive: true });
+updateDesignerScrollTab();
 
 if ("IntersectionObserver" in window) {
   const observer = new IntersectionObserver(
