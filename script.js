@@ -241,7 +241,51 @@ function tickCountdown() {
 tickCountdown();
 setInterval(tickCountdown, 1000);
 
-// Scratch Stages (Sagan, Mehendi, Gharoli, Haldi)
+// Sagan: Click to engage the couple forever together -> after sagan.png with hand shine
+function initSaganEngage() {
+  const stage = document.getElementById("sagan-reveal-stage");
+  const btn = document.getElementById("engage-couple-btn");
+  const resetBtn = document.getElementById("reset-sagan-btn");
+  const statusEl = document.getElementById("sagan-status");
+
+  function engage() {
+    stage.classList.add("engaged");
+    statusEl.textContent = "Engaged forever together • Hand shine glowing";
+  }
+
+  function reset() {
+    stage.classList.remove("engaged");
+    statusEl.textContent = "Awaiting engagement";
+  }
+
+  btn.addEventListener("click", engage);
+  resetBtn.addEventListener("click", reset);
+}
+initSaganEngage();
+
+// Gharoli: Click to lit gharoli -> after gharoli.png with lit glow
+function initGharoliLit() {
+  const stage = document.getElementById("gharoli-reveal-stage");
+  const btn = document.getElementById("lit-gharoli-btn");
+  const resetBtn = document.getElementById("reset-gharoli-btn");
+  const statusEl = document.getElementById("gharoli-status");
+
+  function lit() {
+    stage.classList.add("engaged");
+    statusEl.textContent = "Gharoli lit & glowing";
+  }
+
+  function reset() {
+    stage.classList.remove("engaged");
+    statusEl.textContent = "Awaiting light";
+  }
+
+  btn.addEventListener("click", lit);
+  resetBtn.addEventListener("click", reset);
+}
+initGharoliLit();
+
+// Scratch Stages (Mehendi, Haldi) — fits full image without clipping
 function initScratch() {
   document.querySelectorAll(".scratch-stage").forEach((stage) => {
     const beforeFile = stage.dataset.before;
@@ -267,9 +311,10 @@ function initScratch() {
       canvas.height = h * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.globalCompositeOperation = "source-over";
+      ctx.clearRect(0, 0, w, h);
 
       if (img.complete && img.naturalWidth > 0) {
-        const scale = Math.max(w / img.naturalWidth, h / img.naturalHeight);
+        const scale = Math.min(w / img.naturalWidth, h / img.naturalHeight);
         const dw = img.naturalWidth * scale;
         const dh = img.naturalHeight * scale;
         ctx.drawImage(img, (w - dw) / 2, (h - dh) / 2, dw, dh);

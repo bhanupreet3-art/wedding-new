@@ -261,7 +261,7 @@ img, video {
   gap: 8px;
   padding: 10px 8px;
   border-radius: 999px;
-  background: rgba(250, 248, 245, 0.82);
+  background: rgba(250, 248, 245, 0.84);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid var(--line-strong);
@@ -392,7 +392,7 @@ img, video {
 
 /* Breathing Space Between Functions */
 .chapter-spacer {
-  height: 54px;
+  height: 56px;
   background: var(--ivory);
   display: flex;
   align-items: center;
@@ -411,15 +411,16 @@ img, video {
 /* Full Story Chapters */
 .story-chapter {
   position: relative;
-  min-height: 88vh;
+  min-height: 92vh;
   display: flex;
   align-items: flex-end;
   padding: 64px 0;
   overflow: hidden;
+  background: #181512;
 }
 
 .story-chapter.alt-tone {
-  background: var(--sand);
+  background: #181512;
 }
 
 .closing-section {
@@ -427,12 +428,18 @@ img, video {
   display: block;
   padding: 80px 0;
   border-top: 1px solid var(--line);
+  background: var(--ivory);
+}
+
+.closing-section.alt-tone {
+  background: var(--sand);
 }
 
 .opening-chapter {
   min-height: 78vh;
   align-items: center;
   text-align: center;
+  background: var(--ivory);
 }
 
 .chapter-meta {
@@ -495,14 +502,14 @@ img, video {
   color: var(--ink-soft);
 }
 
-/* Full-Screen Visual Media Layer inside each Story Chapter */
+/* Full-Screen Visual Media Layer: show full image cleanly without cropping */
 .story-media-box {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   z-index: 1;
-  background: #EAE4DA;
+  background: #171411;
 }
 
 .story-scrim {
@@ -512,9 +519,9 @@ img, video {
   pointer-events: none;
   background: linear-gradient(
     to top,
-    rgba(24, 21, 18, 0.82) 0%,
-    rgba(24, 21, 18, 0.34) 45%,
-    rgba(24, 21, 18, 0.08) 100%
+    rgba(20, 17, 14, 0.88) 0%,
+    rgba(20, 17, 14, 0.35) 38%,
+    rgba(20, 17, 14, 0.05) 100%
   );
 }
 
@@ -532,7 +539,7 @@ img, video {
 }
 
 .story-copy-col {
-  max-width: 540px;
+  max-width: 560px;
   color: var(--ivory);
 }
 
@@ -582,14 +589,121 @@ img, video {
 
 .live-state-label {
   font-size: 0.78rem;
-  color: rgba(250, 248, 245, 0.82);
+  color: rgba(250, 248, 245, 0.84);
 }
 
-/* Scratch Full-Screen Layer */
+/* Toggle Reveal Stages (Sagan & Gharoli): Full Image Display */
+.toggle-reveal-stage .full-reveal-before,
+.toggle-reveal-stage .full-reveal-after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: opacity 0.45s var(--ease), transform 0.6s var(--ease), filter 0.5s ease;
+}
+
+.toggle-reveal-stage .full-reveal-before {
+  opacity: 1;
+}
+
+.toggle-reveal-stage .full-reveal-after {
+  opacity: 0;
+}
+
+.toggle-reveal-stage.engaged .full-reveal-before {
+  opacity: 0;
+}
+
+.toggle-reveal-stage.engaged .full-reveal-after {
+  opacity: 1;
+}
+
+/* Shine Near Hand for Sagan */
+.hand-shine-glow {
+  position: absolute;
+  left: 52%;
+  top: 56%;
+  width: 190px;
+  height: 190px;
+  transform: translate(-50%, -50%) scale(0.5);
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    circle,
+    rgba(255, 244, 206, 0.95) 0%,
+    rgba(232, 198, 128, 0.65) 36%,
+    rgba(232, 198, 128, 0) 72%
+  );
+  filter: blur(4px);
+}
+
+.toggle-reveal-stage.engaged .hand-shine-glow {
+  opacity: 1;
+  animation: handSparklePulse 2.1s ease-in-out infinite;
+}
+
+@keyframes handSparklePulse {
+  0% {
+    transform: translate(-50%, -50%) scale(0.75);
+    opacity: 0.65;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.22);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(0.85);
+    opacity: 0.7;
+  }
+}
+
+/* Lit Glow for Gharoli */
+.gharoli-lit-glow {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: 240px;
+  height: 240px;
+  transform: translate(-50%, -50%) scale(0.6);
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    circle,
+    rgba(255, 224, 148, 0.92) 0%,
+    rgba(218, 156, 72, 0.55) 42%,
+    rgba(218, 156, 72, 0) 74%
+  );
+  filter: blur(6px);
+}
+
+.toggle-reveal-stage.engaged .gharoli-lit-glow {
+  opacity: 1;
+  animation: gharoliFlameGlow 2.2s ease-in-out infinite;
+}
+
+@keyframes gharoliFlameGlow {
+  0% {
+    transform: translate(-50%, -50%) scale(0.82);
+    opacity: 0.68;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.2);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(0.88);
+    opacity: 0.72;
+  }
+}
+
+/* Scratch Full-Screen Layer: Full Image Display */
 .scratch-stage .layer-after {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
 }
 
 .scratch-canvas {
@@ -601,9 +715,9 @@ img, video {
   cursor: crosshair;
 }
 
-/* Sehrabandi Full-Screen Drag & Blink */
+/* Sehrabandi Full-Screen Drag & Blink: Full Image Display */
 .sehra-story-stage {
-  background: #EFE9DF;
+  background: #171411;
 }
 
 .sehra-before-photo,
@@ -722,7 +836,7 @@ img, video {
   100% { opacity: 1; filter: brightness(1); }
 }
 
-/* Click-to-Animate / Video Full-Screen Layer */
+/* Click-to-Animate / Video Full-Screen Layer: Full Image & Video Display */
 .click-story-stage {
   cursor: pointer;
 }
@@ -731,7 +845,7 @@ img, video {
 .click-story-stage .story-video {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
 }
 
 .click-story-stage .story-video {
@@ -757,8 +871,8 @@ img, video {
 
 @keyframes storyMotion {
   0% { transform: scale(1) rotate(-1deg) translateY(0); }
-  50% { transform: scale(1.04) rotate(1deg) translateY(-4px); }
-  100% { transform: scale(1.02) rotate(-0.6deg) translateY(0); }
+  50% { transform: scale(1.03) rotate(0.8deg) translateY(-3px); }
+  100% { transform: scale(1.01) rotate(-0.5deg) translateY(0); }
 }
 
 /* Closing Sections */

@@ -82,7 +82,7 @@
         <p class="chapter-meta">Gurugram &bull; Saturday, 3rd April &amp; Sunday, 4th April 2027</p>
         <h1 class="hero-names">Bhanupreet <span>&amp;</span> Garvita</h1>
         <p class="hero-narrative">
-          Scroll through each chapter as a full story card. Every moment carries its own soundtrack, venue trail, and tactile gesture—from scratching mehendi and haldi, to dragging the sehra over the turban in a blink, to setting the celebration in motion.
+          Scroll through each chapter as a full story card. Every moment carries its own soundtrack, venue trail, and tactile gesture—from engaging the couple and lighting gharoli, to scratching mehendi and haldi, to dragging the sehra over the turban in a blink.
         </p>
 
         <div class="countdown-strip" id="countdown" aria-label="Countdown to Sagan and Engagement">
@@ -109,11 +109,12 @@
 
     <div class="chapter-spacer" aria-hidden="true"><span>01 &bull; Sagan &amp; Engagement</span></div>
 
-    <!-- CHAPTER 1: Sagan & Engagement -->
+    <!-- CHAPTER 1: Sagan & Engagement (Click to engage the couple forever together -> after sagan.png with hand shine) -->
     <section id="chapter-1" class="story-chapter function-story" data-event-id="sagan" data-audio="sagan.mp3" data-label="Sagan &amp; Engagement">
-      <div class="story-media-box scratch-stage" data-before="before sagan.png" data-after="after sagan.png">
-        <img src="after sagan.png" alt="Sagan and Engagement revealed" class="layer-after" />
-        <canvas class="scratch-canvas" aria-label="Scratch to reveal Sagan and Engagement"></canvas>
+      <div class="story-media-box toggle-reveal-stage" id="sagan-reveal-stage">
+        <img src="before sagan.png" alt="Before Sagan and Engagement" class="full-reveal-before" />
+        <img src="after sagan.png" alt="After Sagan and Engagement" class="full-reveal-after" />
+        <div class="hand-shine-glow" id="sagan-hand-shine" aria-hidden="true"></div>
       </div>
       <div class="story-scrim"></div>
       <div class="wrap story-card-frame">
@@ -121,15 +122,16 @@
           <p class="story-day-tag">Day 1 &bull; Saturday, 3rd April 2027 &bull; 1:00 PM</p>
           <h2 class="story-heading">Sagan &amp; Engagement</h2>
           <p class="story-text">
-            We open the celebrations with rings, warm blessings, and quiet joy. Scratch gently across the screen to uncover the moment.
+            We open the celebrations with rings, warm blessings, and quiet joy. Click to engage the couple forever together and watch the shine by the hand.
           </p>
           <div class="story-meta-line">
             <span>Guglana&apos;s 160/55, Sector 55, Gurugram</span>
             <a href="https://maps.app.goo.gl/eP9VTfxNcYAiyyVj7" target="_blank" rel="noopener noreferrer" class="text-link">Maps &rarr;</a>
           </div>
           <div class="story-controls-row">
-            <span class="live-state-label" data-status>0% revealed</span>
-            <button type="button" class="text-link" data-reset-scratch>Reset frame</button>
+            <button type="button" class="pill-btn small-pill solid-pill" id="engage-couple-btn">Click to engage the couple forever together</button>
+            <span class="live-state-label" id="sagan-status">Awaiting engagement</span>
+            <button type="button" class="text-link" id="reset-sagan-btn">Reset</button>
           </div>
         </div>
       </div>
@@ -165,11 +167,12 @@
 
     <div class="chapter-spacer" aria-hidden="true"><span>03 &bull; Ladies Sangeet &amp; Gharoli</span></div>
 
-    <!-- CHAPTER 3: Ladies Sangeet & Gharoli -->
+    <!-- CHAPTER 3: Ladies Sangeet & Gharoli (Click to lit gharoli -> after gharoli.png) -->
     <section id="chapter-3" class="story-chapter function-story" data-event-id="gharoli" data-audio="gharoli.mp3" data-label="Ladies Sangeet &amp; Gharoli">
-      <div class="story-media-box scratch-stage" data-before="before gharoli.png" data-after="after gharoli.png">
-        <img src="after gharoli.png" alt="Ladies Sangeet and Gharoli revealed" class="layer-after" />
-        <canvas class="scratch-canvas" aria-label="Scratch to reveal Ladies Sangeet and Gharoli"></canvas>
+      <div class="story-media-box toggle-reveal-stage" id="gharoli-reveal-stage">
+        <img src="before gharoli.png" alt="Before Ladies Sangeet and Gharoli" class="full-reveal-before" />
+        <img src="after gharoli.png" alt="After Ladies Sangeet and Gharoli" class="full-reveal-after" />
+        <div class="gharoli-lit-glow" id="gharoli-lit-glow" aria-hidden="true"></div>
       </div>
       <div class="story-scrim"></div>
       <div class="wrap story-card-frame">
@@ -177,15 +180,16 @@
           <p class="story-day-tag">Day 1 &bull; Saturday, 3rd April 2027 &bull; 8:00 PM</p>
           <h2 class="story-heading">Ladies Sangeet &amp; Gharoli</h2>
           <p class="story-text">
-            Songs, dances, and the sacred earthen pitcher ritual carrying water for the wedding morning. Scratch to reveal the scene.
+            Songs, dances, and the sacred earthen pitcher ritual carrying water for the wedding morning. Click to light the gharoli.
           </p>
           <div class="story-meta-line">
             <span>Guglana&apos;s 160/55, Sector 55, Gurugram</span>
             <a href="https://maps.app.goo.gl/eP9VTfxNcYAiyyVj7" target="_blank" rel="noopener noreferrer" class="text-link">Maps &rarr;</a>
           </div>
           <div class="story-controls-row">
-            <span class="live-state-label" data-status>0% revealed</span>
-            <button type="button" class="text-link" data-reset-scratch>Reset frame</button>
+            <button type="button" class="pill-btn small-pill solid-pill" id="lit-gharoli-btn">Click to lit gharoli</button>
+            <span class="live-state-label" id="gharoli-status">Awaiting light</span>
+            <button type="button" class="text-link" id="reset-gharoli-btn">Reset</button>
           </div>
         </div>
       </div>
