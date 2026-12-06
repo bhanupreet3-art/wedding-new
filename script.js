@@ -109,12 +109,21 @@ function setSound(on) {
 audioBtn.addEventListener("click", () => setSound(!soundEnabled));
 
 const entryGate = document.getElementById("entry-gate");
-document.getElementById("enter-site-btn").addEventListener("click", () => {
+function dismissGate(enableAudio) {
+  if (!entryGate) return;
   entryGate.classList.add("hidden");
-  setSound(true);
+  setTimeout(() => {
+    entryGate.style.display = "none";
+  }, 600);
+  if (enableAudio) {
+    setSound(true);
+  }
+}
+
+document.getElementById("enter-site-btn").addEventListener("click", () => {
+  dismissGate(true);
 });
 
-// Switch soundtrack immediately as the person scrolls into or interacts with any function
 const audioChapters = document.querySelectorAll("[data-audio]");
 audioChapters.forEach((sec) => {
   sec.addEventListener("pointerdown", () => {
@@ -189,7 +198,6 @@ function initScratch() {
   document.querySelectorAll(".scratch-stage").forEach((stage) => {
     const beforeFile = stage.dataset.before;
     const canvas = stage.querySelector(".scratch-canvas");
-    const prompt = stage.querySelector(".floating-prompt");
     const chapter = stage.closest(".function-story");
     const statusLabel = chapter.querySelector("[data-status]");
     const resetBtn = chapter.querySelector("[data-reset-scratch]");
@@ -222,7 +230,6 @@ function initScratch() {
         ctx.fillRect(0, 0, w, h);
       }
       done = false;
-      prompt.classList.remove("faded");
       statusLabel.textContent = "0% revealed";
     }
 
@@ -233,20 +240,19 @@ function initScratch() {
     function scratch(x, y) {
       ctx.globalCompositeOperation = "destination-out";
       ctx.beginPath();
-      ctx.arc(x, y, 28, 0, Math.PI * 2);
+      ctx.arc(x, y, 36, 0, Math.PI * 2);
       ctx.fill();
-      prompt.classList.add("faded");
 
       const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
       let cleared = 0;
-      const stride = 16;
+      const stride = 20;
       for (let i = 3; i < data.length; i += 4 * stride) {
         if (data[i] < 128) cleared++;
       }
       const pct = Math.min(100, Math.round((cleared / Math.floor(data.length / (4 * stride))) * 100));
       statusLabel.textContent = `${pct}% revealed`;
 
-      if (pct >= 60 && !done) {
+      if (pct >= 55 && !done) {
         done = true;
         ctx.clearRect(0, 0, canvas.width, canvas.height);
         statusLabel.textContent = "Revealed";
@@ -364,7 +370,6 @@ function initClickStories() {
     const videoSrc = stage.dataset.video;
     const videoEl = stage.querySelector(".story-video");
     const chapter = stage.closest(".function-story");
-    const pillBtn = stage.querySelector(".story-action-pill");
     const sideBtn = chapter.querySelector("[data-toggle-anim]");
     const statusLabel = chapter.querySelector("[data-anim-status]");
 
@@ -375,18 +380,20 @@ function initClickStories() {
       videoEl.loop = true;
       videoEl.playsInline = true;
       videoEl.src = encodedVideo;
+      videoEl.load();
 
-      const onReady = () => {
+      const markVideoReady = () => {
         hasVideo = true;
         stage.classList.add("has-video");
         if (stage.classList.contains("animating")) {
           videoEl.play().catch(() => {});
-          statusLabel.textContent = `Playing ${videoSrc} (muted)`;
+          statusLabel.textContent = "Playing";
         }
       };
 
-      videoEl.addEventListener("loadedmetadata", onReady);
-      videoEl.addEventListener("canplay", onReady);
+      videoEl.addEventListener("loadeddata", markVideoReady);
+      videoEl.addEventListener("canplay", markVideoReady);
+      videoEl.addEventListener("playing", markVideoReady);
       videoEl.addEventListener("error", () => {
         hasVideo = false;
         stage.classList.remove("has-video");
@@ -395,22 +402,32 @@ function initClickStories() {
 
     function playMotion() {
       stage.classList.add("animating");
-      pillBtn.textContent = "Celebrating (Silent Loop)";
-      if (hasVideo || videoEl.readyState >= 2) {
-        stage.classList.add("has-video");
+      statusLabel.textContent = "Playing";
+      if (videoSrc) {
         videoEl.muted = true;
-        videoEl.play().catch(() => {});
-        statusLabel.textContent = `Playing ${videoSrc} (muted)`;
+        if (!videoEl.getAttribute("src")) {
+          videoEl.src = encodeURI(videoSrc);
+        }
+        videoEl.play().then(() => {
+          hasVideo = true;
+          stage.classList.add("has-video");
+        }).catch(() => {
+          if (!hasVideo) {
+            statusLabel.textContent = "Motion active";
+          }
+        });
       } else {
         statusLabel.textContent = "Motion active";
       }
     }
 
     stage.addEventListener("click", playMotion);
-    sideBtn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      playMotion();
-    });
+    if (sideBtn) {
+      sideBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        playMotion();
+      });
+    }
   });
 }
 initClickStories();
@@ -513,7 +530,7 @@ function renderBlessings(list) {
   blessingsCache = list;
   const el = document.getElementById("blessings-list");
   if (!list.length) {
-    el.innerHTML = `<p class="muted-text">No blessings yet. Add the first one.</p>`;
+    el.innerHTML = `<p class="muted-text">No blessings posted yet. Share your wishes on the left.</p>`;
   } else {
     el.innerHTML = list.map((b) => `
       <div class="blessing-card">
