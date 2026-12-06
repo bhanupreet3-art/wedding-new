@@ -308,6 +308,7 @@ function initScratch() {
     let done = false;
     let startPt = null;
     let movedEnough = false;
+    let initialOpaqueOffsets = [];
 
     const img = new Image();
     img.src = encodeURI(beforeFile);
@@ -333,8 +334,20 @@ function initScratch() {
         ctx.fillStyle = "#DCECE0";
         ctx.fillRect(0, 0, w, h);
       }
+
+      const initData = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+      initialOpaqueOffsets = [];
+      const stride = 16;
+      for (let i = 3; i < initData.length; i += 4 * stride) {
+        if (initData[i] >= 128) {
+          initialOpaqueOffsets.push(i);
+        }
+      }
+
       done = false;
       movedEnough = false;
+      canvas.style.pointerEvents = "auto";
+      canvas.style.touchAction = "none";
       statusLabel.textContent = "0% revealed";
     }
 
@@ -345,6 +358,7 @@ function initScratch() {
     let lastPt = null;
 
     function scratch(x, y) {
+      if (done) return;
       ctx.globalCompositeOperation = "destination-out";
       ctx.lineCap = "round";
       ctx.lineJoin = "round";
@@ -360,18 +374,21 @@ function initScratch() {
       }
       lastPt = { x, y };
 
+      if (!initialOpaqueOffsets.length) return;
       const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
       let cleared = 0;
-      const stride = 20;
-      for (let i = 3; i < data.length; i += 4 * stride) {
-        if (data[i] < 128) cleared++;
+      for (let j = 0; j < initialOpaqueOffsets.length; j++) {
+        if (data[initialOpaqueOffsets[j]] < 128) cleared++;
       }
-      const pct = Math.min(100, Math.round((cleared / Math.floor(data.length / (4 * stride))) * 100));
+      const pct = Math.min(100, Math.round((cleared / initialOpaqueOffsets.length) * 100));
       statusLabel.textContent = `${pct}% revealed`;
 
       if (pct >= 72 && !done) {
         done = true;
+        drawing = false;
         ctx.clearRect(0, 0, canvas.width, canvas.height);
+        canvas.style.pointerEvents = "none";
+        canvas.style.touchAction = "auto";
         statusLabel.textContent = "Revealed";
       }
     }
@@ -411,6 +428,9 @@ function initScratch() {
   });
 }
 initScratch();
+window.addEventListener("resize", () => {
+  initScratch();
+}, { passive: true });
 
 // Sehrabandi: Drag sehra.png over top of turban -> blink to after sehrabandi.png
 function initSehra() {
