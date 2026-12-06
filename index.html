@@ -10,384 +10,371 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- Minimalist Entry Cover -->
-  <div id="entry-gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
-    <div class="gate-inner">
-      <p class="gate-hashtag">#GarBha</p>
-      <h1 id="gate-title" class="gate-names">Bhanupreet <span class="amp">&amp;</span> Garvita</h1>
-      <p class="gate-date">April 3 – 4, 2027 &bull; Gurugram</p>
-      <button id="enter-site-btn" class="btn-minimal btn-solid" type="button">Enter Celebration</button>
+  <!-- Full-Bleed Minimalist Cover -->
+  <div id="entry-gate" role="dialog" aria-modal="true" aria-labelledby="gate-heading">
+    <div class="gate-content">
+      <p class="gate-kicker">#GarBha &bull; April 3 – 4, 2027</p>
+      <h1 id="gate-heading" class="gate-title">Bhanupreet <span>&amp;</span> Garvita</h1>
+      <p class="gate-sub">Two days of sacred traditions, music, and story cards in Gurugram</p>
+      <button id="enter-site-btn" class="pill-btn solid-pill" type="button">Begin the Story</button>
     </div>
   </div>
 
-  <!-- Sticky Topbar -->
-  <header class="topbar">
-    <div class="container topbar-inner">
-      <a href="#top" class="brand-mark">#GarBha</a>
-      <nav class="nav-links" aria-label="Primary navigation">
-        <a href="#schedule">Schedule</a>
-        <a href="#venues">Venues</a>
-        <a href="#live-galleries">Live &amp; Photos</a>
-        <a href="#blessings">Blessings</a>
-        <a href="#shagun-rsvp">Shagun &amp; RSVP</a>
-        <a href="#families">Families</a>
+  <!-- Minimalist Sticky Header -->
+  <header class="site-header">
+    <div class="wrap header-bar">
+      <a href="#story-start" class="wordmark">#GarBha</a>
+      <nav class="top-nav" aria-label="Story chapters">
+        <a href="#chapter-1">Sagan</a>
+        <a href="#chapter-2">Mehendi</a>
+        <a href="#chapter-3">Gharoli</a>
+        <a href="#chapter-4">Haldi</a>
+        <a href="#chapter-5">Sehrabandi</a>
+        <a href="#chapter-6">Baraat</a>
+        <a href="#chapter-7">Anand Karaj</a>
+        <a href="#chapter-8">Reception</a>
+        <a href="#guest-notes">Notes &amp; RSVP</a>
       </nav>
-      <div class="topbar-actions">
-        <button id="audio-toggle-btn" class="audio-pill" type="button" aria-label="Toggle wedding music">
-          <span class="audio-dot"></span>
-          <span id="audio-status-text">Sound Off</span>
-        </button>
-      </div>
+      <button id="audio-toggle-btn" class="sound-pill" type="button" aria-label="Toggle wedding soundtrack">
+        <span class="sound-indicator"></span>
+        <span id="audio-status-text">Sound Off</span>
+      </button>
     </div>
   </header>
 
-  <!-- Live Updates Banner -->
-  <div id="updates-banner" role="region" aria-label="Live wedding updates">
-    <div class="container updates-row">
-      <span class="updates-tag">Live Update</span>
-      <p id="live-update-text">Welcome to #GarBha — celebrating Bhanupreet &amp; Garvita on April 3–4, 2027 in Gurugram.</p>
+  <!-- Live Announcement Strip -->
+  <div id="updates-banner" role="region" aria-label="Live updates">
+    <div class="wrap update-flex">
+      <span class="update-badge">Live Note</span>
+      <p id="live-update-text">Welcome to #GarBha — Bhanupreet &amp; Garvita on April 3–4, 2027 in Gurugram.</p>
     </div>
   </div>
 
-  <main id="top">
-    <!-- Hero & Countdown -->
-    <section class="hero">
-      <div class="container">
-        <p class="hero-tag">#GarBha &bull; April 3 – 4, 2027</p>
-        <h1 class="hero-title">Bhanupreet <span class="amp">&amp;</span> Garvita</h1>
-        <p class="hero-copy">
-          Two days of sacred traditions, laughter, music, and warm gatherings across Gurugram as we begin our new chapter together.
+  <main id="story-start">
+    <!-- Opening Editorial Chapter & Countdown -->
+    <section class="story-chapter opening-chapter" data-audio="main.mp3" data-label="Main Theme">
+      <div class="wrap">
+        <p class="chapter-meta">Gurugram &bull; Saturday, 3rd April &amp; Sunday, 4th April 2027</p>
+        <h1 class="hero-names">Bhanupreet <span>&amp;</span> Garvita</h1>
+        <p class="hero-narrative">
+          Scroll through each chapter as a full story card. Every moment carries its own soundtrack, venue trail, and tactile gesture—from scratching mehendi and haldi, to dragging the sehra over the turban in a blink, to setting the celebration in motion.
         </p>
 
-        <div class="countdown-grid" id="countdown" aria-label="Countdown to Sagan and Engagement">
-          <div class="count-cell">
-            <span class="count-num" id="cd-days">000</span>
-            <span class="count-label">Days</span>
+        <div class="countdown-strip" id="countdown" aria-label="Countdown to Sagan and Engagement">
+          <div class="cd-unit">
+            <span class="cd-val" id="cd-days">000</span>
+            <span class="cd-lbl">Days</span>
           </div>
-          <div class="count-cell">
-            <span class="count-num" id="cd-hours">00</span>
-            <span class="count-label">Hours</span>
+          <div class="cd-unit">
+            <span class="cd-val" id="cd-hours">00</span>
+            <span class="cd-lbl">Hours</span>
           </div>
-          <div class="count-cell">
-            <span class="count-num" id="cd-mins">00</span>
-            <span class="count-label">Minutes</span>
+          <div class="cd-unit">
+            <span class="cd-val" id="cd-mins">00</span>
+            <span class="cd-lbl">Minutes</span>
           </div>
-          <div class="count-cell">
-            <span class="count-num" id="cd-secs">00</span>
-            <span class="count-label">Seconds</span>
+          <div class="cd-unit">
+            <span class="cd-val" id="cd-secs">00</span>
+            <span class="cd-lbl">Seconds</span>
           </div>
         </div>
-        <p class="countdown-caption">Counting down to Sagan &amp; Engagement &bull; Saturday, April 3, 2027 at 1:00 PM</p>
+        <p class="countdown-sub">Until Sagan &amp; Engagement &bull; Saturday, April 3, 2027 at 1:00 PM</p>
       </div>
     </section>
 
-    <!-- Day 1 & Day 2 Interactive Schedule -->
-    <section id="schedule" class="section-block">
-      <div class="container">
-        <div class="section-header">
-          <p class="eyebrow">The Celebrations</p>
-          <h2 class="section-title">Interactive Moments &amp; Schedule</h2>
-          <p class="section-subtitle">
-            Each function plays its own ambient track. Scratch to reveal early ceremonies, drag the sehra to tie it in a blink, or click to animate afternoon and evening celebrations.
+    <!-- CHAPTER 1: Sagan & Engagement -->
+    <section id="chapter-1" class="story-chapter function-story" data-event-id="sagan" data-audio="sagan.mp3" data-label="Sagan &amp; Engagement">
+      <div class="wrap story-card-frame">
+        <div class="story-copy-col">
+          <p class="story-day-tag">Day 1 &bull; Saturday, 3rd April 2027 &bull; 1:00 PM</p>
+          <h2 class="story-heading">Sagan &amp; Engagement</h2>
+          <p class="story-text">
+            We open the celebrations with rings, warm blessings, and quiet joy. Scratch gently across the frame to uncover the moment.
           </p>
-        </div>
-
-        <!-- DAY 1 -->
-        <div class="day-group">
-          <div class="day-heading-row">
-            <h3 class="day-title">Day 1 &mdash; Saturday, 3rd April 2027</h3>
-            <span class="day-venue-chip">Guglana&apos;s 160/55, Sector 55, Gurugram</span>
+          <div class="story-meta-line">
+            <span>Guglana&apos;s 160/55, Sector 55, Gurugram</span>
+            <a href="https://maps.app.goo.gl/eP9VTfxNcYAiyyVj7" target="_blank" rel="noopener noreferrer" class="text-link">Maps &rarr;</a>
           </div>
-
-          <div class="events-grid">
-            <!-- 1. Sagan & Engagement (Scratch) -->
-            <article class="event-card" data-event-id="sagan" data-audio="sagan.mp3" data-label="Sagan &amp; Engagement">
-              <div class="event-meta">
-                <span class="event-time">1:00 PM</span>
-                <span class="event-track-badge">Track: sagan.mp3</span>
-              </div>
-              <h4 class="event-name">Sagan &amp; Engagement</h4>
-              <p class="event-venue">Guglana&apos;s 160/55, Sector 55, Gurugram</p>
-
-              <div class="media-stage scratch-stage" data-before="before sagan.png" data-after="after sagan.png">
-                <img src="after sagan.png" alt="After Sagan and Engagement" class="layer-after" />
-                <canvas class="scratch-canvas" aria-label="Scratch to reveal Sagan and Engagement"></canvas>
-                <div class="stage-overlay-hint">Scratch gently to reveal</div>
-              </div>
-
-              <div class="card-footer-bar">
-                <span class="card-status" data-status>0% revealed</span>
-                <button type="button" class="mini-action" data-reset-scratch>Reset</button>
-              </div>
-            </article>
-
-            <!-- 2. Mehndi (Scratch) -->
-            <article class="event-card" data-event-id="mehendi" data-audio="mehendi.mp3" data-label="Mehndi">
-              <div class="event-meta">
-                <span class="event-time">7:00 PM</span>
-                <span class="event-track-badge">Track: mehendi.mp3</span>
-              </div>
-              <h4 class="event-name">Mehndi</h4>
-              <p class="event-venue">Guglana&apos;s 160/55, Sector 55, Gurugram</p>
-
-              <div class="media-stage scratch-stage" data-before="before mehendi.png" data-after="after mehendi.png">
-                <img src="after mehendi.png" alt="After Mehndi" class="layer-after" />
-                <canvas class="scratch-canvas" aria-label="Scratch to apply Mehndi"></canvas>
-                <div class="stage-overlay-hint">Scratch to apply mehndi</div>
-              </div>
-
-              <div class="card-footer-bar">
-                <span class="card-status" data-status>0% revealed</span>
-                <button type="button" class="mini-action" data-reset-scratch>Reset</button>
-              </div>
-            </article>
-
-            <!-- 3. Ladies Sangeet & Gharoli (Scratch) -->
-            <article class="event-card" data-event-id="gharoli" data-audio="gharoli.mp3" data-label="Ladies Sangeet &amp; Gharoli">
-              <div class="event-meta">
-                <span class="event-time">8:00 PM</span>
-                <span class="event-track-badge">Track: gharoli.mp3</span>
-              </div>
-              <h4 class="event-name">Ladies Sangeet &amp; Gharoli</h4>
-              <p class="event-venue">Guglana&apos;s 160/55, Sector 55, Gurugram</p>
-
-              <div class="media-stage scratch-stage" data-before="before gharoli.png" data-after="after gharoli.png">
-                <img src="after gharoli.png" alt="After Ladies Sangeet and Gharoli" class="layer-after" />
-                <canvas class="scratch-canvas" aria-label="Scratch to reveal Ladies Sangeet and Gharoli"></canvas>
-                <div class="stage-overlay-hint">Scratch to reveal Gharoli</div>
-              </div>
-
-              <div class="card-footer-bar">
-                <span class="card-status" data-status>0% revealed</span>
-                <button type="button" class="mini-action" data-reset-scratch>Reset</button>
-              </div>
-            </article>
+          <div class="story-controls-row">
+            <span class="track-pill">Audio: sagan.mp3</span>
+            <span class="live-state-label" data-status>0% revealed</span>
+            <button type="button" class="text-link" data-reset-scratch>Reset frame</button>
           </div>
         </div>
 
-        <!-- DAY 2 -->
-        <div class="day-group">
-          <div class="day-heading-row">
-            <h3 class="day-title">Day 2 &mdash; Sunday, 4th April 2027</h3>
-            <span class="day-venue-chip">Gurudwara Sadh Sangat, Sector 41, Gurugram</span>
-          </div>
-
-          <div class="events-grid">
-            <!-- 4. Haldi & Vatna (Scratch) -->
-            <article class="event-card" data-event-id="haldi" data-audio="haldi.mp3" data-label="Haldi &amp; Vatna">
-              <div class="event-meta">
-                <span class="event-time">7:00 AM</span>
-                <span class="event-track-badge">Track: haldi.mp3</span>
-              </div>
-              <h4 class="event-name">Haldi &amp; Vatna</h4>
-              <p class="event-venue">Gurudwara Sadh Sangat, Sector 41, Gurugram</p>
-
-              <div class="media-stage scratch-stage" data-before="before haldi.png" data-after="after haldi.png">
-                <img src="after haldi.png" alt="After Haldi and Vatna" class="layer-after" />
-                <canvas class="scratch-canvas" aria-label="Scratch to apply Haldi and Vatna"></canvas>
-                <div class="stage-overlay-hint">Scratch to apply haldi &amp; vatna</div>
-              </div>
-
-              <div class="card-footer-bar">
-                <span class="card-status" data-status>0% revealed</span>
-                <button type="button" class="mini-action" data-reset-scratch>Reset</button>
-              </div>
-            </article>
-
-            <!-- 5. Sehrabandi & Gurchari (Drag sehra.png onto head -> blink to after sehrabandi.png) -->
-            <article class="event-card sehra-card" data-event-id="sehrabandi" data-audio="sehrabandi.mp3" data-label="Sehrabandi &amp; Gurchari">
-              <div class="event-meta">
-                <span class="event-time">9:00 AM</span>
-                <span class="event-track-badge">Track: sehrabandi.mp3</span>
-              </div>
-              <h4 class="event-name">Sehrabandi &amp; Gurchari</h4>
-              <p class="event-venue">Gurudwara Sadh Sangat, Sector 41, Gurugram</p>
-
-              <div class="media-stage sehra-stage" id="sehra-drop-zone">
-                <img src="before sehrabandi.png" alt="Before Sehrabandi" class="sehra-base-img" id="sehra-base-img" />
-                <img src="after sehrabandi.png" alt="After Sehrabandi" class="sehra-after-img" id="sehra-after-img" />
-                <div class="sehra-target-ring" id="sehra-target-ring" aria-hidden="true"><span>Drop Sehra Here</span></div>
-              </div>
-
-              <div class="sehra-dock">
-                <div class="sehra-dock-info">
-                  <span class="sehra-dock-title">Drag the sehra onto the turban</span>
-                  <span class="sehra-dock-sub">Release over the head to tie in a blink</span>
-                </div>
-                <img
-                  src="sehra.png"
-                  alt="Draggable Sehra"
-                  id="draggable-sehra"
-                  class="draggable-sehra"
-                  draggable="false"
-                />
-              </div>
-
-              <div class="card-footer-bar">
-                <span class="card-status" id="sehra-status">Waiting for sehra</span>
-                <button type="button" class="mini-action" id="reset-sehra-btn">Reset</button>
-              </div>
-            </article>
-
-            <!-- 6. Baraat (Click to animate / play silent baraat.mp4 if available) -->
-            <article class="event-card" data-event-id="baraat" data-audio="baraat.mp3" data-label="Baraat">
-              <div class="event-meta">
-                <span class="event-time">11:00 AM</span>
-                <span class="event-track-badge">Track: baraat.mp3</span>
-              </div>
-              <h4 class="event-name">Baraat</h4>
-              <p class="event-venue">Gurudwara Sadh Sangat, Sector 41, Gurugram</p>
-
-              <div class="media-stage click-anim-stage" data-poster="baraat.png" data-video="baraat.mp4" data-alt="Baraat celebration">
-                <img src="baraat.png" alt="Baraat celebration" class="anim-poster" />
-                <video class="anim-video" muted loop playsinline preload="none"></video>
-                <div class="anim-fallback-badge" aria-hidden="true">
-                  <span class="dance-pulse"></span>
-                  <span>Baraat in Motion</span>
-                </div>
-                <button type="button" class="click-trigger-btn">Click to make people dance</button>
-              </div>
-
-              <div class="card-footer-bar">
-                <span class="card-status" data-anim-status>Tap image to start</span>
-                <button type="button" class="mini-action" data-toggle-anim>Animate</button>
-              </div>
-            </article>
-
-            <!-- 7. Anand Karaj (Click to animate / play silent anandkaraj.mp4 if available) -->
-            <article class="event-card" data-event-id="anandkaraj" data-audio="anandkaraj.mp3" data-label="Anand Karaj">
-              <div class="event-meta">
-                <span class="event-time">1:00 PM</span>
-                <span class="event-track-badge">Track: anandkaraj.mp3</span>
-              </div>
-              <h4 class="event-name">Anand Karaj</h4>
-              <p class="event-venue">Gurudwara Sadh Sangat, Sector 41, Gurugram</p>
-
-              <div class="media-stage click-anim-stage" data-poster="anandkaraj.png" data-video="anandkaraj.mp4" data-alt="Anand Karaj ceremony">
-                <img src="anandkaraj.png" alt="Anand Karaj ceremony" class="anim-poster" />
-                <video class="anim-video" muted loop playsinline preload="none"></video>
-                <div class="anim-fallback-badge" aria-hidden="true">
-                  <span class="dance-pulse"></span>
-                  <span>Sacred Anand Karaj</span>
-                </div>
-                <button type="button" class="click-trigger-btn">Click to witness &amp; celebrate</button>
-              </div>
-
-              <div class="card-footer-bar">
-                <span class="card-status" data-anim-status>Tap image to start</span>
-                <button type="button" class="mini-action" data-toggle-anim>Animate</button>
-              </div>
-            </article>
-
-            <!-- 8. Reception (Click to animate / play silent reception.mp4) -->
-            <article class="event-card" data-event-id="reception" data-audio="reception.mp3" data-label="Reception">
-              <div class="event-meta">
-                <span class="event-time">8:00 PM</span>
-                <span class="event-track-badge">Track: reception.mp3</span>
-              </div>
-              <h4 class="event-name">Reception</h4>
-              <p class="event-venue">Gurudwara Sadh Sangat, Sector 41, Gurugram</p>
-
-              <div class="media-stage click-anim-stage" data-poster="reception.png" data-video="reception.mp4" data-alt="Reception celebration">
-                <img src="reception.png" alt="Reception celebration" class="anim-poster" />
-                <video class="anim-video" muted loop playsinline preload="none"></video>
-                <div class="anim-fallback-badge" aria-hidden="true">
-                  <span class="dance-pulse"></span>
-                  <span>Evening Celebration</span>
-                </div>
-                <button type="button" class="click-trigger-btn">Click to make people dance</button>
-              </div>
-
-              <div class="card-footer-bar">
-                <span class="card-status" data-anim-status>Tap image to start</span>
-                <button type="button" class="mini-action" data-toggle-anim>Animate</button>
-              </div>
-            </article>
+        <div class="story-visual-col">
+          <div class="story-media-box scratch-stage" data-before="before sagan.png" data-after="after sagan.png">
+            <img src="after sagan.png" alt="Sagan and Engagement revealed" class="layer-after" />
+            <canvas class="scratch-canvas" aria-label="Scratch to reveal Sagan and Engagement"></canvas>
+            <span class="floating-prompt">Scratch to reveal</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Venues -->
-    <section id="venues" class="section-block">
-      <div class="container">
-        <div class="section-header">
-          <p class="eyebrow">Locations</p>
-          <h2 class="section-title">Venues &amp; Directions</h2>
-          <p class="section-subtitle">Join us across both days in Gurugram.</p>
+    <!-- CHAPTER 2: Mehndi -->
+    <section id="chapter-2" class="story-chapter function-story alt-tone" data-event-id="mehendi" data-audio="mehendi.mp3" data-label="Mehndi">
+      <div class="wrap story-card-frame reverse-on-desktop">
+        <div class="story-copy-col">
+          <p class="story-day-tag">Day 1 &bull; Saturday, 3rd April 2027 &bull; 7:00 PM</p>
+          <h2 class="story-heading">Mehndi</h2>
+          <p class="story-text">
+            Evening hues of henna, conversation, and celebratory rhythm. Scratch across the plain palm to apply the mehndi pattern.
+          </p>
+          <div class="story-meta-line">
+            <span>Guglana&apos;s 160/55, Sector 55, Gurugram</span>
+            <a href="https://maps.app.goo.gl/eP9VTfxNcYAiyyVj7" target="_blank" rel="noopener noreferrer" class="text-link">Maps &rarr;</a>
+          </div>
+          <div class="story-controls-row">
+            <span class="track-pill">Audio: mehendi.mp3</span>
+            <span class="live-state-label" data-status>0% revealed</span>
+            <button type="button" class="text-link" data-reset-scratch>Reset frame</button>
+          </div>
         </div>
 
-        <div class="two-col-grid">
-          <div class="info-card">
-            <p class="card-kicker">Day 1 &bull; Saturday, April 3, 2027</p>
-            <h3 class="card-heading">Guglana&apos;s 160/55</h3>
-            <p class="card-detail">Sector 55, Gurugram, Haryana</p>
-            <p class="card-sub">Sagan &amp; Engagement (1:00 PM) &bull; Mehndi (7:00 PM) &bull; Ladies Sangeet &amp; Gharoli (8:00 PM)</p>
-            <div class="card-actions">
-              <a
-                href="https://maps.app.goo.gl/eP9VTfxNcYAiyyVj7"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn-minimal btn-sm"
-              >Open in Google Maps</a>
-            </div>
+        <div class="story-visual-col">
+          <div class="story-media-box scratch-stage" data-before="before mehendi.png" data-after="after mehendi.png">
+            <img src="after mehendi.png" alt="Mehndi applied" class="layer-after" />
+            <canvas class="scratch-canvas" aria-label="Scratch to apply Mehndi"></canvas>
+            <span class="floating-prompt">Scratch to apply mehndi</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 3: Ladies Sangeet & Gharoli -->
+    <section id="chapter-3" class="story-chapter function-story" data-event-id="gharoli" data-audio="gharoli.mp3" data-label="Ladies Sangeet &amp; Gharoli">
+      <div class="wrap story-card-frame">
+        <div class="story-copy-col">
+          <p class="story-day-tag">Day 1 &bull; Saturday, 3rd April 2027 &bull; 8:00 PM</p>
+          <h2 class="story-heading">Ladies Sangeet &amp; Gharoli</h2>
+          <p class="story-text">
+            Songs, dances, and the sacred earthen pitcher ritual carrying water for the wedding morning. Scratch to reveal the scene.
+          </p>
+          <div class="story-meta-line">
+            <span>Guglana&apos;s 160/55, Sector 55, Gurugram</span>
+            <a href="https://maps.app.goo.gl/eP9VTfxNcYAiyyVj7" target="_blank" rel="noopener noreferrer" class="text-link">Maps &rarr;</a>
+          </div>
+          <div class="story-controls-row">
+            <span class="track-pill">Audio: gharoli.mp3</span>
+            <span class="live-state-label" data-status>0% revealed</span>
+            <button type="button" class="text-link" data-reset-scratch>Reset frame</button>
+          </div>
+        </div>
+
+        <div class="story-visual-col">
+          <div class="story-media-box scratch-stage" data-before="before gharoli.png" data-after="after gharoli.png">
+            <img src="after gharoli.png" alt="Ladies Sangeet and Gharoli revealed" class="layer-after" />
+            <canvas class="scratch-canvas" aria-label="Scratch to reveal Ladies Sangeet and Gharoli"></canvas>
+            <span class="floating-prompt">Scratch to reveal Gharoli</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 4: Haldi & Vatna -->
+    <section id="chapter-4" class="story-chapter function-story alt-tone" data-event-id="haldi" data-audio="haldi.mp3" data-label="Haldi &amp; Vatna">
+      <div class="wrap story-card-frame reverse-on-desktop">
+        <div class="story-copy-col">
+          <p class="story-day-tag">Day 2 &bull; Sunday, 4th April 2027 &bull; 7:00 AM</p>
+          <h2 class="story-heading">Haldi &amp; Vatna</h2>
+          <p class="story-text">
+            First light of Sunday morning—fragrant haldi and vatna blessed by family. Scratch the canvas to bring the golden glow through.
+          </p>
+          <div class="story-meta-line">
+            <span>Gurudwara Sadh Sangat, Sector 41, Gurugram</span>
+            <a href="https://maps.app.goo.gl/S7gJMZr1bETGNuM68" target="_blank" rel="noopener noreferrer" class="text-link">Maps &rarr;</a>
+          </div>
+          <div class="story-controls-row">
+            <span class="track-pill">Audio: haldi.mp3</span>
+            <span class="live-state-label" data-status>0% revealed</span>
+            <button type="button" class="text-link" data-reset-scratch>Reset frame</button>
+          </div>
+        </div>
+
+        <div class="story-visual-col">
+          <div class="story-media-box scratch-stage" data-before="before haldi.png" data-after="after haldi.png">
+            <img src="after haldi.png" alt="Haldi and Vatna revealed" class="layer-after" />
+            <canvas class="scratch-canvas" aria-label="Scratch to apply Haldi and Vatna"></canvas>
+            <span class="floating-prompt">Scratch to apply haldi &amp; vatna</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 5: Sehrabandi & Gurchari (Drag sehra.png onto turban -> blink to after sehrabandi.png) -->
+    <section id="chapter-5" class="story-chapter function-story" data-event-id="sehrabandi" data-audio="sehrabandi.mp3" data-label="Sehrabandi &amp; Gurchari">
+      <div class="wrap story-card-frame">
+        <div class="story-copy-col">
+          <p class="story-day-tag">Day 2 &bull; Sunday, 4th April 2027 &bull; 9:00 AM</p>
+          <h2 class="story-heading">Sehrabandi &amp; Gurchari</h2>
+          <p class="story-text">
+            Tying the sehra and preparing for the morning procession. Drag the sehra from the tray right over the top of the turban and release—it will appear in a blink.
+          </p>
+          <div class="story-meta-line">
+            <span>Gurudwara Sadh Sangat, Sector 41, Gurugram</span>
+            <a href="https://maps.app.goo.gl/S7gJMZr1bETGNuM68" target="_blank" rel="noopener noreferrer" class="text-link">Maps &rarr;</a>
           </div>
 
-          <div class="info-card">
-            <p class="card-kicker">Day 2 &bull; Sunday, April 4, 2027</p>
-            <h3 class="card-heading">Gurudwara Sadh Sangat</h3>
-            <p class="card-detail">South City I, Sector 41, Gurugram, Haryana</p>
-            <p class="card-sub">Haldi &amp; Vatna (7:00 AM) &bull; Sehrabandi &amp; Gurchari (9:00 AM) &bull; Baraat (11:00 AM) &bull; Anand Karaj (1:00 PM) &bull; Reception (8:00 PM)</p>
-            <div class="card-actions">
-              <a
-                href="https://maps.app.goo.gl/S7gJMZr1bETGNuM68"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn-minimal btn-sm"
-              >Open in Google Maps</a>
+          <div class="sehra-tray">
+            <div>
+              <p class="sehra-tray-label">Drag Sehra Over Turban</p>
+              <p class="sehra-tray-hint">Drop on the head to blink into the full sehra look</p>
+            </div>
+            <img
+              src="sehra.png"
+              alt="Drag sehra onto turban"
+              id="draggable-sehra"
+              class="draggable-sehra"
+              draggable="false"
+            />
+          </div>
+
+          <div class="story-controls-row">
+            <span class="track-pill">Audio: sehrabandi.mp3</span>
+            <span class="live-state-label" id="sehra-status">Ready to tie</span>
+            <button type="button" class="text-link" id="reset-sehra-btn">Reset sehra</button>
+          </div>
+        </div>
+
+        <div class="story-visual-col">
+          <div class="story-media-box sehra-story-stage" id="sehra-drop-zone">
+            <img src="before sehrabandi.png" alt="Before Sehrabandi" class="sehra-before-photo" id="sehra-before-photo" />
+            <img src="after sehrabandi.png" alt="After Sehrabandi" class="sehra-after-photo" id="sehra-after-photo" />
+            <div class="sehra-drop-zone-ring" id="sehra-drop-ring" aria-hidden="true">
+              <span>Place Sehra Here</span>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- AI Face-Scan Galleries & YouTube Live Stream -->
-    <section id="live-galleries" class="section-block">
-      <div class="container">
-        <div class="section-header">
-          <p class="eyebrow">Memories &amp; Broadcast</p>
-          <h2 class="section-title">Face-Scan Galleries &amp; Live Stream</h2>
-          <p class="section-subtitle">Find your photos with AI face recognition or tune in to the live broadcast.</p>
+    <!-- CHAPTER 6: Baraat -->
+    <section id="chapter-6" class="story-chapter function-story alt-tone" data-event-id="baraat" data-audio="baraat.mp3" data-label="Baraat">
+      <div class="wrap story-card-frame reverse-on-desktop">
+        <div class="story-copy-col">
+          <p class="story-day-tag">Day 2 &bull; Sunday, 4th April 2027 &bull; 11:00 AM</p>
+          <h2 class="story-heading">Baraat</h2>
+          <p class="story-text">
+            Joyful steps, lively beats, and celebration on the way to the Gurudwara. Click the story card to make people dance while the baraat track plays.
+          </p>
+          <div class="story-meta-line">
+            <span>Gurudwara Sadh Sangat, Sector 41, Gurugram</span>
+            <a href="https://maps.app.goo.gl/S7gJMZr1bETGNuM68" target="_blank" rel="noopener noreferrer" class="text-link">Maps &rarr;</a>
+          </div>
+          <div class="story-controls-row">
+            <span class="track-pill">Audio: baraat.mp3</span>
+            <span class="live-state-label" data-anim-status>Click card to animate</span>
+            <button type="button" class="text-link" data-toggle-anim>Play motion</button>
+          </div>
         </div>
 
-        <div class="two-col-grid">
-          <div class="info-card">
-            <p class="card-kicker">FotoOwl AI Face Recognition</p>
-            <h3 class="card-heading">Find Your Photos</h3>
-            <p class="card-detail">Scan your face on FotoOwl to view every moment you appear in across both celebration days.</p>
-            <div class="gallery-links">
+        <div class="story-visual-col">
+          <div class="story-media-box click-story-stage" data-poster="baraat.png" data-video="baraat.mp4">
+            <img src="baraat.png" alt="Baraat celebration" class="story-still" />
+            <video class="story-video" muted loop playsinline preload="none"></video>
+            <button type="button" class="story-action-pill">Click to make people dance</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 7: Anand Karaj -->
+    <section id="chapter-7" class="story-chapter function-story" data-event-id="anandkaraj" data-audio="anandkaraj.mp3" data-label="Anand Karaj">
+      <div class="wrap story-card-frame">
+        <div class="story-copy-col">
+          <p class="story-day-tag">Day 2 &bull; Sunday, 4th April 2027 &bull; 1:00 PM</p>
+          <h2 class="story-heading">Anand Karaj</h2>
+          <p class="story-text">
+            Our sacred union in the presence of Guru Granth Sahib Ji, family, and elders. Click the story card to bring the moment to life.
+          </p>
+          <div class="story-meta-line">
+            <span>Gurudwara Sadh Sangat, Sector 41, Gurugram</span>
+            <a href="https://maps.app.goo.gl/S7gJMZr1bETGNuM68" target="_blank" rel="noopener noreferrer" class="text-link">Maps &rarr;</a>
+          </div>
+          <div class="story-controls-row">
+            <span class="track-pill">Audio: anandkaraj.mp3</span>
+            <span class="live-state-label" data-anim-status>Click card to animate</span>
+            <button type="button" class="text-link" data-toggle-anim>Play motion</button>
+          </div>
+        </div>
+
+        <div class="story-visual-col">
+          <div class="story-media-box click-story-stage" data-poster="anandkaraj.png" data-video="anandkaraj.mp4">
+            <img src="anandkaraj.png" alt="Anand Karaj ceremony" class="story-still" />
+            <video class="story-video" muted loop playsinline preload="none"></video>
+            <button type="button" class="story-action-pill">Click to bring to life</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 8: Reception -->
+    <section id="chapter-8" class="story-chapter function-story alt-tone" data-event-id="reception" data-audio="reception.mp3" data-label="Reception">
+      <div class="wrap story-card-frame reverse-on-desktop">
+        <div class="story-copy-col">
+          <p class="story-day-tag">Day 2 &bull; Sunday, 4th April 2027 &bull; 8:00 PM</p>
+          <h2 class="story-heading">Reception</h2>
+          <p class="story-text">
+            An unhurried evening to celebrate, dine, and dance together. Click the story card to start the reception motion while reception.mp3 plays.
+          </p>
+          <div class="story-meta-line">
+            <span>Gurudwara Sadh Sangat, Sector 41, Gurugram</span>
+            <a href="https://maps.app.goo.gl/S7gJMZr1bETGNuM68" target="_blank" rel="noopener noreferrer" class="text-link">Maps &rarr;</a>
+          </div>
+          <div class="story-controls-row">
+            <span class="track-pill">Audio: reception.mp3</span>
+            <span class="live-state-label" data-anim-status>Click card to animate</span>
+            <button type="button" class="text-link" data-toggle-anim>Play motion</button>
+          </div>
+        </div>
+
+        <div class="story-visual-col">
+          <div class="story-media-box click-story-stage" data-poster="reception.png" data-video="reception.mp4">
+            <img src="reception.png" alt="Reception celebration" class="story-still" />
+            <video class="story-video" muted loop playsinline preload="none"></video>
+            <button type="button" class="story-action-pill">Click to make people dance</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Face-Scan Galleries & Live Stream -->
+    <section id="guest-notes" class="story-chapter closing-section">
+      <div class="wrap">
+        <div class="section-intro">
+          <p class="eyebrow">Galleries &amp; Broadcast</p>
+          <h2 class="section-heading">Face-Scan Photos &amp; Live Stream</h2>
+        </div>
+
+        <div class="editorial-two-col">
+          <div class="editorial-box">
+            <p class="box-kicker">FotoOwl AI Face Recognition</p>
+            <h3 class="box-title">Find Your Photos</h3>
+            <p class="box-copy">Scan your face on FotoOwl to find all your photos from Day 1 and Day 2.</p>
+            <div class="inline-btns">
               <a
                 id="day1-gallery-link"
                 href="https://site.fotoowl.ai/pww3iq/gallery/407510?share_key=545051"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="btn-minimal btn-sm"
-              >Day 1 Gallery (3 Apr)</a>
+                class="pill-btn small-pill"
+              >Day 1 Gallery</a>
               <a
                 id="day2-gallery-link"
                 href="https://site.fotoowl.ai/33c7bw/gallery/407511?share_key=987759"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="btn-minimal btn-sm"
-              >Day 2 Gallery (4 Apr)</a>
+                class="pill-btn small-pill"
+              >Day 2 Gallery</a>
             </div>
           </div>
 
-          <div class="info-card">
-            <p class="card-kicker">Live Broadcast</p>
-            <h3 class="card-heading">YouTube Live Stream</h3>
-            <p id="yt-status-copy" class="card-detail">Live stream link will be shared here closer to the ceremonies.</p>
-            <div id="yt-embed-wrap" class="yt-embed-wrap" hidden>
+          <div class="editorial-box">
+            <p class="box-kicker">Live Stream</p>
+            <h3 class="box-title">YouTube Live</h3>
+            <p id="yt-status-copy" class="box-copy">Live broadcast link will be shared here closer to the functions.</p>
+            <div id="yt-embed-wrap" class="yt-frame" hidden>
               <iframe
                 id="yt-iframe"
                 title="Wedding Live Stream"
@@ -395,14 +382,14 @@
                 allowfullscreen
               ></iframe>
             </div>
-            <div class="card-actions">
+            <div class="inline-btns">
               <a
                 id="yt-watch-link"
-                href="#live-galleries"
+                href="#guest-notes"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="btn-minimal btn-sm disabled-link"
-              >Watch on YouTube</a>
+                class="pill-btn small-pill is-muted-link"
+              >Open YouTube Live</a>
             </div>
           </div>
         </div>
@@ -410,74 +397,67 @@
     </section>
 
     <!-- Blessing Wall -->
-    <section id="blessings" class="section-block">
-      <div class="container">
-        <div class="section-header">
+    <section id="blessings" class="story-chapter closing-section alt-tone">
+      <div class="wrap">
+        <div class="section-intro">
           <p class="eyebrow">Wishes for #GarBha</p>
-          <h2 class="section-title">Blessing Wall</h2>
-          <p class="section-subtitle">Leave a warm note or blessing for Bhanupreet &amp; Garvita.</p>
+          <h2 class="section-heading">Blessing Wall</h2>
         </div>
 
-        <div class="blessings-layout">
-          <form id="blessing-form" class="info-card form-card">
-            <div class="field">
+        <div class="blessings-grid">
+          <form id="blessing-form" class="editorial-box">
+            <div class="input-group">
               <label for="blessing-name">Your Name</label>
-              <input type="text" id="blessing-name" name="name" required placeholder="e.g., Auntie / Friend Name" maxlength="80" />
+              <input type="text" id="blessing-name" name="name" required placeholder="Your name" maxlength="80" />
             </div>
-            <div class="field">
-              <label for="blessing-message">Your Blessing or Message</label>
-              <textarea id="blessing-message" name="message" rows="4" required placeholder="Write your wishes for Bhanupreet & Garvita..." maxlength="400"></textarea>
+            <div class="input-group">
+              <label for="blessing-message">Your Blessing</label>
+              <textarea id="blessing-message" name="message" rows="4" required placeholder="Share your blessing for Bhanupreet & Garvita..." maxlength="400"></textarea>
             </div>
-            <button type="submit" class="btn-minimal btn-solid btn-sm">Post Blessing</button>
-            <p id="blessing-feedback" class="form-feedback" role="status"></p>
+            <button type="submit" class="pill-btn small-pill solid-pill">Post Blessing</button>
+            <p id="blessing-feedback" class="status-note" role="status"></p>
           </form>
 
-          <div id="blessings-list" class="blessings-list" aria-live="polite">
-            <p class="empty-note">Loading blessings...</p>
+          <div id="blessings-list" class="blessings-feed" aria-live="polite">
+            <p class="muted-text">Loading blessings...</p>
           </div>
         </div>
       </div>
     </section>
 
     <!-- Shagun QR & RSVP -->
-    <section id="shagun-rsvp" class="section-block">
-      <div class="container">
-        <div class="section-header">
-          <p class="eyebrow">Tokens of Love &amp; Presence</p>
-          <h2 class="section-title">Shagun QR &amp; RSVP</h2>
-          <p class="section-subtitle">Your presence is our greatest gift; for those sending shagun or confirming attendance, find everything below.</p>
+    <section id="rsvp-section" class="story-chapter closing-section">
+      <div class="wrap">
+        <div class="section-intro">
+          <p class="eyebrow">Shagun &amp; Attendance</p>
+          <h2 class="section-heading">Shagun QR &amp; RSVP</h2>
         </div>
 
-        <div class="two-col-grid">
-          <!-- Shagun QR -->
-          <div class="info-card shagun-card">
-            <p class="card-kicker">Digital Shagun</p>
-            <h3 class="card-heading">Scan to Send Shagun</h3>
-            <p class="card-detail">Scan the QR code below with any UPI or banking app.</p>
-            <div class="qr-box">
-              <img src="shagun-qr.png" alt="Shagun QR Code" id="shagun-qr-img" />
-              <div id="qr-placeholder" class="qr-placeholder">
-                <span>Shagun QR</span>
-                <small>Upload <code>shagun-qr.png</code> to show QR</small>
+        <div class="editorial-two-col">
+          <div class="editorial-box center-box">
+            <p class="box-kicker">Digital Shagun</p>
+            <h3 class="box-title">Scan QR</h3>
+            <p class="box-copy">Scan below to send shagun.</p>
+            <div class="qr-frame">
+              <img src="shagun-qr.png" alt="Shagun QR" id="shagun-qr-img" />
+              <div id="qr-placeholder" class="qr-empty">
+                <span>QR Slot</span>
+                <small>Add <code>shagun-qr.png</code></small>
               </div>
             </div>
           </div>
 
-          <!-- RSVP Form -->
-          <div class="info-card form-card">
-            <p class="card-kicker">Guest Confirmation</p>
-            <h3 class="card-heading">RSVP</h3>
-            <p class="card-detail">Let us know which days and functions you&apos;ll be joining.</p>
-
+          <div class="editorial-box">
+            <p class="box-kicker">RSVP</p>
+            <h3 class="box-title">Join Us</h3>
             <form id="rsvp-form">
-              <div class="field">
+              <div class="input-group">
                 <label for="rsvp-name">Full Name</label>
                 <input type="text" id="rsvp-name" name="name" required placeholder="Your full name" maxlength="100" />
               </div>
-
-              <div class="field-row">
-                <div class="field">
-                  <label for="rsvp-guests">Number of Guests</label>
+              <div class="input-pair">
+                <div class="input-group">
+                  <label for="rsvp-guests">Guests</label>
                   <select id="rsvp-guests" name="guests">
                     <option value="1">1 Guest</option>
                     <option value="2" selected>2 Guests</option>
@@ -486,24 +466,22 @@
                     <option value="5+">5+ Guests</option>
                   </select>
                 </div>
-                <div class="field">
-                  <label for="rsvp-attendance">Attendance</label>
+                <div class="input-group">
+                  <label for="rsvp-attendance">Days</label>
                   <select id="rsvp-attendance" name="attendance">
                     <option value="Both Days (Apr 3–4)">Both Days (Apr 3–4)</option>
                     <option value="Day 1 Only (Apr 3)">Day 1 Only (Apr 3)</option>
                     <option value="Day 2 Only (Apr 4)">Day 2 Only (Apr 4)</option>
-                    <option value="Sending Warm Wishes">Sending Warm Wishes</option>
+                    <option value="Wishes Only">Wishes Only</option>
                   </select>
                 </div>
               </div>
-
-              <div class="field">
-                <label for="rsvp-note">Phone / Dietary or Travel Note (Optional)</label>
-                <input type="text" id="rsvp-note" name="note" placeholder="Optional note for the family" maxlength="180" />
+              <div class="input-group">
+                <label for="rsvp-note">Note (Optional)</label>
+                <input type="text" id="rsvp-note" name="note" placeholder="Arrival details or note" maxlength="180" />
               </div>
-
-              <button type="submit" class="btn-minimal btn-solid btn-sm">Confirm RSVP</button>
-              <p id="rsvp-feedback" class="form-feedback" role="status"></p>
+              <button type="submit" class="pill-btn small-pill solid-pill">Submit RSVP</button>
+              <p id="rsvp-feedback" class="status-note" role="status"></p>
             </form>
           </div>
         </div>
@@ -511,32 +489,29 @@
     </section>
 
     <!-- Families -->
-    <section id="families" class="section-block">
-      <div class="container">
-        <div class="section-header">
-          <p class="eyebrow">With Love &amp; Blessings</p>
-          <h2 class="section-title">Our Families</h2>
-          <p class="section-subtitle">Two families coming together—alongside our four-legged companions.</p>
+    <section id="families-section" class="story-chapter closing-section alt-tone">
+      <div class="wrap">
+        <div class="section-intro">
+          <p class="eyebrow">Family</p>
+          <h2 class="section-heading">Our Families</h2>
         </div>
 
-        <div class="two-col-grid">
-          <div class="info-card">
-            <p class="card-kicker">Groom&apos;s Family &bull; Bhanupreet Singh</p>
-            <h3 class="card-heading">The Singh Family</h3>
-            <ul class="family-list">
+        <div class="editorial-two-col">
+          <div class="editorial-box">
+            <p class="box-kicker">Groom&apos;s Family &bull; Bhanupreet Singh</p>
+            <ul class="clean-list">
               <li><strong>Parents:</strong> Sardar Harjeet Singh &amp; Sardarni Surinder Kaur</li>
               <li><strong>Brother &amp; Bhabhi:</strong> Sardar Harshdeep Singh &amp; Sardarni Simran Kaur</li>
               <li><strong>Nephew:</strong> Sardar Ikman Singh</li>
               <li><strong>Sister &amp; Jija Ji:</strong> Sardarni Gagandeep Kaur &amp; Sardar Manjeet Singh</li>
               <li><strong>Nephew (Bhanja):</strong> S. Gurnoor Singh</li>
-              <li><strong>Family Companions:</strong> Maceo (Golden Retriever) &amp; Mello</li>
+              <li><strong>Pets:</strong> Maceo (Golden Retriever) &amp; Mello</li>
             </ul>
           </div>
 
-          <div class="info-card">
-            <p class="card-kicker">Bride&apos;s Family &bull; Garvita Mehrotra</p>
-            <h3 class="card-heading">The Mehrotra Family</h3>
-            <ul class="family-list">
+          <div class="editorial-box">
+            <p class="box-kicker">Bride&apos;s Family &bull; Garvita Mehrotra</p>
+            <ul class="clean-list">
               <li><strong>Parents:</strong> Ramji Mehrotra &amp; Rohini Mehrotra</li>
               <li><strong>Brother:</strong> Arnav Mehrotra</li>
             </ul>
@@ -546,92 +521,76 @@
     </section>
   </main>
 
-  <!-- Minimalist Footer with Discreet Admin PIN Trigger -->
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <p class="footer-copy">#GarBha &bull; Bhanupreet &amp; Garvita &bull; April 3–4, 2027</p>
-      <button type="button" id="open-admin-btn" class="admin-trigger">Host Access</button>
+    <div class="wrap footer-bar">
+      <span>#GarBha &bull; April 3–4, 2027</span>
+      <button type="button" id="open-admin-btn" class="admin-link">Admin (5238)</button>
     </div>
   </footer>
 
-  <!-- PIN Modal (5238) -->
-  <div id="pin-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="pin-modal-title">
-    <div class="modal-card pin-card">
-      <div class="modal-head">
-        <h3 id="pin-modal-title" class="modal-title">Host PIN Required</h3>
-        <button type="button" class="modal-close" data-close-modal="pin-modal" aria-label="Close">&times;</button>
+  <!-- PIN Modal -->
+  <div id="pin-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="pin-title">
+    <div class="modal-box narrow-modal">
+      <div class="modal-top">
+        <h3 id="pin-title">Enter PIN</h3>
+        <button type="button" class="close-x" data-close-modal="pin-modal" aria-label="Close">&times;</button>
       </div>
-      <p class="modal-sub">Enter the 4-digit host PIN to manage live updates, links, blessings, and RSVPs.</p>
       <form id="pin-form">
-        <div class="field">
-          <label for="pin-input">PIN</label>
-          <input
-            type="password"
-            id="pin-input"
-            inputmode="numeric"
-            maxlength="4"
-            placeholder="••••"
-            autocomplete="off"
-            required
-          />
+        <div class="input-group">
+          <label for="pin-input">4-Digit PIN</label>
+          <input type="password" id="pin-input" inputmode="numeric" maxlength="4" placeholder="••••" required />
         </div>
-        <button type="submit" class="btn-minimal btn-solid btn-sm">Unlock Dashboard</button>
-        <p id="pin-error" class="form-feedback error-text" role="alert"></p>
+        <button type="submit" class="pill-btn small-pill solid-pill">Unlock</button>
+        <p id="pin-error" class="status-note err-msg" role="alert"></p>
       </form>
     </div>
   </div>
 
   <!-- Admin Dashboard Modal -->
-  <div id="admin-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="admin-modal-title">
-    <div class="modal-card admin-card">
-      <div class="modal-head">
-        <div>
-          <p class="eyebrow">Host Controls &bull; PIN Verified</p>
-          <h3 id="admin-modal-title" class="modal-title">#GarBha Admin Dashboard</h3>
-        </div>
-        <button type="button" class="modal-close" data-close-modal="admin-modal" aria-label="Close">&times;</button>
+  <div id="admin-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="admin-title">
+    <div class="modal-box wide-modal">
+      <div class="modal-top">
+        <h3 id="admin-title">#GarBha Admin</h3>
+        <button type="button" class="close-x" data-close-modal="admin-modal" aria-label="Close">&times;</button>
       </div>
 
-      <div class="admin-grid">
-        <div class="admin-panel">
-          <h4>Live Announcement &amp; Links</h4>
-          <div class="field">
-            <label for="admin-update-input">Live Update Banner Text</label>
-            <textarea id="admin-update-input" rows="2" placeholder="Post an announcement for guests..."></textarea>
+      <div class="admin-columns">
+        <div>
+          <div class="input-group">
+            <label for="admin-update-input">Live Update Text</label>
+            <textarea id="admin-update-input" rows="2"></textarea>
           </div>
-          <div class="field">
-            <label for="admin-yt-input">YouTube Live Stream URL</label>
-            <input type="url" id="admin-yt-input" placeholder="https://www.youtube.com/watch?v=... or live link" />
+          <div class="input-group">
+            <label for="admin-yt-input">YouTube Live Link</label>
+            <input type="url" id="admin-yt-input" placeholder="https://youtube.com/..." />
           </div>
-          <div class="field">
-            <label for="admin-day1-input">Day 1 FotoOwl Gallery URL</label>
+          <div class="input-group">
+            <label for="admin-day1-input">Day 1 FotoOwl Link</label>
             <input type="url" id="admin-day1-input" />
           </div>
-          <div class="field">
-            <label for="admin-day2-input">Day 2 FotoOwl Gallery URL</label>
+          <div class="input-group">
+            <label for="admin-day2-input">Day 2 FotoOwl Link</label>
             <input type="url" id="admin-day2-input" />
           </div>
-          <button type="button" id="admin-save-settings" class="btn-minimal btn-solid btn-sm">Save Settings</button>
-          <p id="admin-settings-msg" class="form-feedback" role="status"></p>
+          <button type="button" id="admin-save-settings" class="pill-btn small-pill solid-pill">Save</button>
+          <p id="admin-settings-msg" class="status-note" role="status"></p>
         </div>
 
-        <div class="admin-panel">
-          <h4>RSVPs (<span id="admin-rsvp-count">0</span>)</h4>
-          <div id="admin-rsvp-list" class="admin-list-box"></div>
-          <div class="card-actions">
-            <button type="button" id="admin-export-csv" class="btn-minimal btn-sm">Export RSVPs CSV</button>
+        <div>
+          <p class="admin-subhead">RSVPs (<span id="admin-rsvp-count">0</span>)</p>
+          <div id="admin-rsvp-list" class="admin-scroll-list"></div>
+          <div class="inline-btns">
+            <button type="button" id="admin-export-csv" class="pill-btn small-pill">Export CSV</button>
           </div>
 
-          <h4 class="mt-24">Moderate Blessings (<span id="admin-blessing-count">0</span>)</h4>
-          <div id="admin-blessing-list" class="admin-list-box"></div>
+          <p class="admin-subhead spaced-subhead">Blessings (<span id="admin-blessing-count">0</span>)</p>
+          <div id="admin-blessing-list" class="admin-scroll-list"></div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Audio Engine Element -->
   <audio id="wedding-audio" preload="auto" loop></audio>
-
   <script type="module" src="script.js"></script>
 </body>
 </html>
