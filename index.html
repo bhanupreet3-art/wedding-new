@@ -10,20 +10,35 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- Envelope Opening Animation Cover -->
+  <!-- Wax-Sealed Envelope Opening Cover -->
   <div id="entry-gate" class="envelope-gate" role="dialog" aria-modal="true" aria-labelledby="gate-heading">
-    <div class="envelope-shell" id="envelope-shell">
-      <div class="envelope-flap" aria-hidden="true"></div>
-      <div class="envelope-pocket">
-        <div class="envelope-seal-bar" aria-hidden="true">
-          <span class="sacred-symbol side-symbol" title="Ek Onkar">ੴ</span>
-          <span class="wax-seal-badge"><span class="wax-monogram">B &amp; G</span></span>
-          <span class="sacred-symbol side-symbol" title="Khanda">☬</span>
+    <div class="wax-envelope-card" id="envelope-shell">
+      <div class="envelope-botanical-relief" aria-hidden="true"></div>
+      <div class="envelope-triangle-top" aria-hidden="true"></div>
+      <div class="envelope-triangle-bottom" aria-hidden="true"></div>
+      <div class="envelope-seam-glow" aria-hidden="true"></div>
+
+      <div class="envelope-center-stage">
+        <p class="envelope-for-label">For</p>
+        <p class="envelope-honoured-guest">Our honoured guest</p>
+        <p class="gate-kicker">#GarBha &bull; Bhanupreet &amp; Garvita &bull; 3–4 Apr 2027</p>
+        <h1 id="gate-heading" class="visually-hidden">Bhanupreet &amp; Garvita Wedding Invitation</h1>
+
+        <div class="seal-row-with-emblems">
+          <span class="sacred-symbol seal-side-emblem" title="Ek Onkar" aria-hidden="true">ੴ</span>
+
+          <button id="wax-seal-trigger" class="crimson-wax-seal" type="button" aria-label="Break the B and G wax seal to enter">
+            <span class="seal-ring-border" aria-hidden="true"></span>
+            <span class="wax-monogram">B &amp; G</span>
+          </button>
+
+          <span class="sacred-symbol seal-side-emblem" title="Khanda" aria-hidden="true">☬</span>
         </div>
-        <p class="gate-kicker">#GarBha &bull; April 3 – 4, 2027</p>
-        <h1 id="gate-heading" class="gate-title">Bhanupreet <span>&amp;</span> Garvita</h1>
-        <p class="gate-sub">Two days of sacred traditions, music, and story cards in Gurugram</p>
-        <button id="enter-site-btn" class="pill-btn solid-pill" type="button">Open Invitation</button>
+
+        <button id="enter-site-btn" class="break-seal-btn" type="button">
+          <span class="break-seal-icon" aria-hidden="true">&#9678;</span>
+          <span>Break the Seal</span>
+        </button>
       </div>
     </div>
   </div>

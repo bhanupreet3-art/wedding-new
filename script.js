@@ -126,6 +126,12 @@ function dismissGate(enableAudio) {
 document.getElementById("enter-site-btn").addEventListener("click", () => {
   dismissGate(true);
 });
+const sealBtn = document.getElementById("wax-seal-trigger");
+if (sealBtn) {
+  sealBtn.addEventListener("click", () => {
+    dismissGate(true);
+  });
+}
 
 // Right-Side Designer Scroll Tab & Progress
 const railFill = document.getElementById("scroll-rail-fill");
@@ -300,6 +306,8 @@ function initScratch() {
 
     let drawing = false;
     let done = false;
+    let startPt = null;
+    let movedEnough = false;
 
     const img = new Image();
     img.src = encodeURI(beforeFile);
@@ -322,10 +330,11 @@ function initScratch() {
         const dh = img.naturalHeight * scale;
         ctx.drawImage(img, (w - dw) / 2, (h - dh) / 2, dw, dh);
       } else {
-        ctx.fillStyle = "#E6DEC8";
+        ctx.fillStyle = "#DCECE0";
         ctx.fillRect(0, 0, w, h);
       }
       done = false;
+      movedEnough = false;
       statusLabel.textContent = "0% revealed";
     }
 
@@ -339,14 +348,14 @@ function initScratch() {
       ctx.globalCompositeOperation = "destination-out";
       ctx.lineCap = "round";
       ctx.lineJoin = "round";
-      ctx.lineWidth = 56;
+      ctx.lineWidth = 44;
       ctx.beginPath();
       if (lastPt) {
         ctx.moveTo(lastPt.x, lastPt.y);
         ctx.lineTo(x, y);
         ctx.stroke();
       } else {
-        ctx.arc(x, y, 28, 0, Math.PI * 2);
+        ctx.arc(x, y, 22, 0, Math.PI * 2);
         ctx.fill();
       }
       lastPt = { x, y };
@@ -360,7 +369,7 @@ function initScratch() {
       const pct = Math.min(100, Math.round((cleared / Math.floor(data.length / (4 * stride))) * 100));
       statusLabel.textContent = `${pct}% revealed`;
 
-      if (pct >= 55 && !done) {
+      if (pct >= 72 && !done) {
         done = true;
         ctx.clearRect(0, 0, canvas.width, canvas.height);
         statusLabel.textContent = "Revealed";
@@ -371,15 +380,25 @@ function initScratch() {
       e.preventDefault();
       canvas.setPointerCapture(e.pointerId);
       drawing = true;
-      lastPt = null;
+      movedEnough = false;
       const r = canvas.getBoundingClientRect();
-      scratch(e.clientX - r.left, e.clientY - r.top);
+      const pt = { x: e.clientX - r.left, y: e.clientY - r.top };
+      startPt = pt;
+      lastPt = pt;
     });
 
     canvas.addEventListener("pointermove", (e) => {
       if (!drawing) return;
       const r = canvas.getBoundingClientRect();
-      scratch(e.clientX - r.left, e.clientY - r.top);
+      const x = e.clientX - r.left;
+      const y = e.clientY - r.top;
+      if (!movedEnough && startPt && Math.hypot(x - startPt.x, y - startPt.y) >= 8) {
+        movedEnough = true;
+        scratch(startPt.x, startPt.y);
+      }
+      if (movedEnough) {
+        scratch(x, y);
+      }
     });
 
     const stop = () => {
