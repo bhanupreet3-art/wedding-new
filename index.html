@@ -10,20 +10,28 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- Full-Bleed Minimalist Cover -->
-  <div id="entry-gate" role="dialog" aria-modal="true" aria-labelledby="gate-heading">
-    <div class="gate-content">
-      <p class="gate-kicker">#GarBha &bull; April 3 – 4, 2027</p>
-      <h1 id="gate-heading" class="gate-title">Bhanupreet <span>&amp;</span> Garvita</h1>
-      <p class="gate-sub">Two days of sacred traditions, music, and story cards in Gurugram</p>
-      <button id="enter-site-btn" class="pill-btn solid-pill" type="button">Begin the Story</button>
+  <!-- Envelope Opening Animation Cover -->
+  <div id="entry-gate" class="envelope-gate" role="dialog" aria-modal="true" aria-labelledby="gate-heading">
+    <div class="envelope-shell" id="envelope-shell">
+      <div class="envelope-flap" aria-hidden="true"></div>
+      <div class="envelope-pocket">
+        <div class="sacred-emblems" aria-hidden="true">
+          <span class="sacred-symbol" title="Ek Onkar">ੴ</span>
+          <span class="sacred-divider">&bull;</span>
+          <span class="sacred-symbol" title="Khanda">☬</span>
+        </div>
+        <p class="gate-kicker">#GarBha &bull; April 3 – 4, 2027</p>
+        <h1 id="gate-heading" class="gate-title">Bhanupreet <span>&amp;</span> Garvita</h1>
+        <p class="gate-sub">Two days of sacred traditions, music, and story cards in Gurugram</p>
+        <button id="enter-site-btn" class="pill-btn solid-pill" type="button">Open Invitation</button>
+      </div>
     </div>
   </div>
 
   <!-- Minimalist Sticky Header -->
   <header class="site-header">
     <div class="wrap header-bar">
-      <a href="#story-start" class="wordmark">#GarBha</a>
+      <a href="#story-start" class="wordmark"><span class="mini-sacred" aria-hidden="true">ੴ ☬</span> #GarBha</a>
       <nav class="top-nav" aria-label="Story chapters">
         <a href="#chapter-1">Sagan</a>
         <a href="#chapter-2">Mehendi</a>
@@ -114,7 +122,7 @@
       <div class="story-media-box toggle-reveal-stage" id="sagan-reveal-stage">
         <img src="before sagan.png" alt="Before Sagan and Engagement" class="full-reveal-before" />
         <img src="after sagan.png" alt="After Sagan and Engagement" class="full-reveal-after" />
-        <div class="hand-shine-glow" id="sagan-hand-shine" aria-hidden="true"></div>
+        <div class="sagan-heart-glow" id="sagan-hand-shine" aria-hidden="true"><span class="heart-shape"></span></div>
       </div>
       <div class="story-scrim"></div>
       <div class="wrap story-card-frame">

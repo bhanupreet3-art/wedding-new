@@ -111,13 +111,16 @@ audioBtn.addEventListener("click", () => setSound(!soundEnabled));
 const entryGate = document.getElementById("entry-gate");
 function dismissGate(enableAudio) {
   if (!entryGate) return;
-  entryGate.classList.add("hidden");
-  setTimeout(() => {
-    entryGate.style.display = "none";
-  }, 600);
   if (enableAudio) {
     setSound(true);
   }
+  entryGate.classList.add("opening");
+  setTimeout(() => {
+    entryGate.classList.add("hidden");
+  }, 420);
+  setTimeout(() => {
+    entryGate.style.display = "none";
+  }, 1050);
 }
 
 document.getElementById("enter-site-btn").addEventListener("click", () => {
@@ -314,12 +317,12 @@ function initScratch() {
       ctx.clearRect(0, 0, w, h);
 
       if (img.complete && img.naturalWidth > 0) {
-        const scale = Math.min(w / img.naturalWidth, h / img.naturalHeight);
+        const scale = Math.max(w / img.naturalWidth, h / img.naturalHeight);
         const dw = img.naturalWidth * scale;
         const dh = img.naturalHeight * scale;
         ctx.drawImage(img, (w - dw) / 2, (h - dh) / 2, dw, dh);
       } else {
-        ctx.fillStyle = "#EAE3D7";
+        ctx.fillStyle = "#E6DEC8";
         ctx.fillRect(0, 0, w, h);
       }
       done = false;
@@ -330,11 +333,23 @@ function initScratch() {
     img.onerror = paint;
     paint();
 
+    let lastPt = null;
+
     function scratch(x, y) {
       ctx.globalCompositeOperation = "destination-out";
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      ctx.lineWidth = 56;
       ctx.beginPath();
-      ctx.arc(x, y, 36, 0, Math.PI * 2);
-      ctx.fill();
+      if (lastPt) {
+        ctx.moveTo(lastPt.x, lastPt.y);
+        ctx.lineTo(x, y);
+        ctx.stroke();
+      } else {
+        ctx.arc(x, y, 28, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      lastPt = { x, y };
 
       const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
       let cleared = 0;
@@ -356,6 +371,7 @@ function initScratch() {
       e.preventDefault();
       canvas.setPointerCapture(e.pointerId);
       drawing = true;
+      lastPt = null;
       const r = canvas.getBoundingClientRect();
       scratch(e.clientX - r.left, e.clientY - r.top);
     });
@@ -366,7 +382,10 @@ function initScratch() {
       scratch(e.clientX - r.left, e.clientY - r.top);
     });
 
-    const stop = () => { drawing = false; };
+    const stop = () => {
+      drawing = false;
+      lastPt = null;
+    };
     canvas.addEventListener("pointerup", stop);
     canvas.addEventListener("pointercancel", stop);
     resetBtn.addEventListener("click", paint);
