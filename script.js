@@ -250,27 +250,7 @@ function tickCountdown() {
 tickCountdown();
 setInterval(tickCountdown, 1000);
 
-// Sagan: Click to engage the couple forever together -> after sagan.png with hand shine
-function initSaganEngage() {
-  const stage = document.getElementById("sagan-reveal-stage");
-  const btn = document.getElementById("engage-couple-btn");
-  const resetBtn = document.getElementById("reset-sagan-btn");
-  const statusEl = document.getElementById("sagan-status");
-
-  function engage() {
-    stage.classList.add("engaged");
-    statusEl.textContent = "Engaged forever together • Hand shine glowing";
-  }
-
-  function reset() {
-    stage.classList.remove("engaged");
-    statusEl.textContent = "Awaiting engagement";
-  }
-
-  btn.addEventListener("click", engage);
-  resetBtn.addEventListener("click", reset);
-}
-initSaganEngage();
+// Sagan is now handled by initClickStories() using sagan.mp4
 
 // Gharoli: Click to lit gharoli -> after gharoli.png with lit glow
 function initGharoliLit() {
@@ -515,7 +495,7 @@ function initSehra() {
 }
 initSehra();
 
-// Click-to-Animate / Silent Video (Baraat, Anand Karaj, Reception)
+// Click-to-Play Silent Video Loops (Sagan, Baraat, Anand Karaj, Reception)
 function initClickStories() {
   document.querySelectorAll(".click-story-stage").forEach((stage) => {
     const videoSrc = stage.dataset.video;
@@ -524,51 +504,57 @@ function initClickStories() {
     const sideBtn = chapter.querySelector("[data-toggle-anim]");
     const statusLabel = chapter.querySelector("[data-anim-status]");
 
-    let hasVideo = false;
-    if (videoSrc) {
-      const encodedVideo = encodeURI(videoSrc);
+    let videoErrored = false;
+
+    if (videoSrc && videoEl) {
       videoEl.muted = true;
+      videoEl.defaultMuted = true;
       videoEl.loop = true;
       videoEl.playsInline = true;
-      videoEl.src = encodedVideo;
-      videoEl.load();
+      videoEl.setAttribute("playsinline", "");
+      videoEl.setAttribute("webkit-playsinline", "");
 
-      const markVideoReady = () => {
-        hasVideo = true;
-        stage.classList.add("has-video");
-        if (stage.classList.contains("animating")) {
-          videoEl.play().catch(() => {});
-          statusLabel.textContent = "Playing";
-        }
-      };
+      if (!videoEl.getAttribute("src")) {
+        videoEl.src = encodeURI(videoSrc);
+      }
 
-      videoEl.addEventListener("loadeddata", markVideoReady);
-      videoEl.addEventListener("canplay", markVideoReady);
-      videoEl.addEventListener("playing", markVideoReady);
+      videoEl.addEventListener("playing", () => {
+        videoErrored = false;
+        stage.classList.add("animating", "has-video");
+        if (statusLabel) statusLabel.textContent = "Playing";
+      });
+
       videoEl.addEventListener("error", () => {
-        hasVideo = false;
+        videoErrored = true;
         stage.classList.remove("has-video");
       });
     }
 
     function playMotion() {
       stage.classList.add("animating");
-      statusLabel.textContent = "Playing";
-      if (videoSrc) {
+      if (videoSrc && videoEl && !videoErrored) {
         videoEl.muted = true;
-        if (!videoEl.getAttribute("src")) {
-          videoEl.src = encodeURI(videoSrc);
-        }
-        videoEl.play().then(() => {
-          hasVideo = true;
+        const playPromise = videoEl.play();
+        if (playPromise && typeof playPromise.then === "function") {
+          playPromise.then(() => {
+            stage.classList.add("has-video");
+            if (statusLabel) statusLabel.textContent = "Playing";
+          }).catch(() => {
+            videoEl.load();
+            videoEl.play().then(() => {
+              stage.classList.add("has-video");
+              if (statusLabel) statusLabel.textContent = "Playing";
+            }).catch(() => {
+              stage.classList.remove("has-video");
+              if (statusLabel) statusLabel.textContent = "Motion active";
+            });
+          });
+        } else {
           stage.classList.add("has-video");
-        }).catch(() => {
-          if (!hasVideo) {
-            statusLabel.textContent = "Motion active";
-          }
-        });
+          if (statusLabel) statusLabel.textContent = "Playing";
+        }
       } else {
-        statusLabel.textContent = "Motion active";
+        if (statusLabel) statusLabel.textContent = "Motion active";
       }
     }
 
