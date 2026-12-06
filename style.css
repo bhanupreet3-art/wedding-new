@@ -151,22 +151,45 @@ img, video {
   padding: 22px 28px 38px;
 }
 
-.sacred-emblems {
-  display: inline-flex;
+.envelope-seal-bar {
+  display: flex;
   align-items: center;
-  gap: 12px;
-  margin-bottom: 10px;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 14px;
+  padding: 0 6px;
+}
+
+.sacred-symbol.side-symbol {
+  font-size: 1.7rem;
+  line-height: 1;
   color: var(--accent);
 }
 
-.sacred-symbol {
-  font-size: 1.55rem;
-  line-height: 1;
+.wax-seal-badge {
+  position: relative;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, #C94A38 0%, #9E2E20 68%, #731C12 100%);
+  border: 2px solid rgba(255, 224, 196, 0.45);
+  box-shadow:
+    inset 0 2px 5px rgba(255, 215, 195, 0.35),
+    inset 0 -3px 6px rgba(52, 9, 4, 0.55),
+    0 6px 16px rgba(115, 28, 18, 0.28);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(-6deg);
 }
 
-.sacred-divider {
-  font-size: 0.85rem;
-  color: var(--champagne);
+.wax-monogram {
+  font-family: var(--serif);
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #FCE8D5;
+  text-shadow: 0 1px 1px rgba(45, 7, 3, 0.7);
 }
 
 .mini-sacred {
@@ -507,11 +530,11 @@ img, video {
   align-items: flex-end;
   padding: 64px 0;
   overflow: hidden;
-  background: #181512;
+  background: transparent;
 }
 
 .story-chapter.alt-tone {
-  background: #181512;
+  background: transparent;
 }
 
 .closing-section {
@@ -600,7 +623,7 @@ img, video {
   width: 100%;
   height: 100%;
   z-index: 1;
-  background: #171411;
+  background: transparent;
 }
 
 .story-scrim {
@@ -610,9 +633,9 @@ img, video {
   pointer-events: none;
   background: linear-gradient(
     to top,
-    rgba(20, 17, 14, 0.88) 0%,
-    rgba(20, 17, 14, 0.35) 38%,
-    rgba(20, 17, 14, 0.05) 100%
+    rgba(24, 20, 16, 0.78) 0%,
+    rgba(24, 20, 16, 0.28) 34%,
+    rgba(24, 20, 16, 0.0) 68%
   );
 }
 
@@ -710,28 +733,28 @@ img, video {
   opacity: 1;
 }
 
-/* Heart Glow Over Engaged Hands for Sagan */
+/* Small Red Heart Glow Well Above Hands for Sagan */
 .sagan-heart-glow {
   position: absolute;
-  left: 51%;
-  top: 52%;
-  width: 120px;
-  height: 110px;
+  left: 50%;
+  top: 31%;
+  width: 54px;
+  height: 48px;
   z-index: 3;
-  transform: translate(-50%, -50%) scale(0.6);
+  transform: translate(-50%, -50%) scale(0.75);
   pointer-events: none;
   opacity: 0;
-  filter: drop-shadow(0 0 18px rgba(255, 214, 130, 0.95)) drop-shadow(0 0 34px rgba(240, 165, 92, 0.75));
+  filter: drop-shadow(0 0 12px rgba(220, 48, 48, 0.85)) drop-shadow(0 0 24px rgba(200, 32, 32, 0.55));
   transition: opacity 0.4s ease;
 }
 
 .sagan-heart-glow .heart-shape {
   position: relative;
   display: block;
-  width: 56px;
-  height: 50px;
-  margin: 28px auto 0;
-  background: radial-gradient(circle at 35% 30%, #FFF7D6 0%, #F5BE6A 58%, #D98A4E 100%);
+  width: 24px;
+  height: 22px;
+  margin: 14px auto 0;
+  background: radial-gradient(circle at 32% 28%, #FF7878 0%, #E02424 62%, #A81212 100%);
   transform: rotate(-45deg);
 }
 
@@ -739,20 +762,20 @@ img, video {
 .sagan-heart-glow .heart-shape::after {
   content: "";
   position: absolute;
-  width: 56px;
-  height: 50px;
+  width: 24px;
+  height: 22px;
   border-radius: 50%;
   background: inherit;
 }
 
 .sagan-heart-glow .heart-shape::before {
-  top: -26px;
+  top: -11px;
   left: 0;
 }
 
 .sagan-heart-glow .heart-shape::after {
   top: 0;
-  left: 26px;
+  left: 11px;
 }
 
 .toggle-reveal-stage.engaged .sagan-heart-glow {
@@ -850,7 +873,7 @@ img, video {
 
 /* Sehrabandi Full-Screen Drag & Blink: Full Image Display */
 .sehra-story-stage {
-  background: #171411;
+  background: transparent;
 }
 
 .sehra-before-photo,
@@ -1368,4 +1391,9 @@ img, video {
   font-size: 0.68rem;
   text-transform: uppercase;
   color: #9A3B2E;
+}
+
+.story-media-box img,
+.story-media-box video {
+  border-radius: 18px;
 }

@@ -317,7 +317,7 @@ function initScratch() {
       ctx.clearRect(0, 0, w, h);
 
       if (img.complete && img.naturalWidth > 0) {
-        const scale = Math.max(w / img.naturalWidth, h / img.naturalHeight);
+        const scale = Math.min(w / img.naturalWidth, h / img.naturalHeight);
         const dw = img.naturalWidth * scale;
         const dh = img.naturalHeight * scale;
         ctx.drawImage(img, (w - dw) / 2, (h - dh) / 2, dw, dh);
