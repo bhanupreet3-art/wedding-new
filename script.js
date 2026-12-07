@@ -868,3 +868,61 @@ document.getElementById("admin-export-csv").addEventListener("click", () => {
   a.click();
   URL.revokeObjectURL(url);
 });
+
+// Live Rose Petal Shower Throughout Background
+function initRosePetalShower() {
+  const container = document.getElementById("rose-petal-shower");
+  if (!container) return;
+
+  const isMobile = window.innerWidth <= 820;
+  const petalCount = isMobile ? 22 : 36;
+  const palette = [
+    "radial-gradient(circle at 30% 28%, #F6B8C4 0%, #E37D94 55%, #C85570 100%)",
+    "radial-gradient(circle at 30% 28%, #FAD0D8 0%, #EC93A8 58%, #D16B83 100%)",
+    "radial-gradient(circle at 32% 25%, #EE94A8 0%, #D45E78 58%, #B33F59 100%)",
+    "radial-gradient(circle at 30% 30%, #FCE1E6 0%, #F1A7B8 62%, #D97E93 100%)"
+  ];
+
+  container.innerHTML = "";
+  const fragment = document.createDocumentFragment();
+
+  for (let i = 0; i < petalCount; i++) {
+    const petal = document.createElement("span");
+    petal.className = "rose-petal";
+
+    const width = Math.round(10 + Math.random() * 11);
+    const height = Math.round(width * (0.72 + Math.random() * 0.35));
+    const leftPct = (Math.random() * 100).toFixed(2);
+    const fallDuration = (10 + Math.random() * 11).toFixed(2);
+    const swayDuration = (3.4 + Math.random() * 3.2).toFixed(2);
+    const fallDelay = (-Math.random() * 18).toFixed(2);
+    const driftX = ((Math.random() < 0.5 ? -1 : 1) * (24 + Math.random() * 52)).toFixed(1);
+    const rotStart = (-45 + Math.random() * 35).toFixed(0);
+    const rotEnd = (25 + Math.random() * 55).toFixed(0);
+    const opacity = (0.34 + Math.random() * 0.28).toFixed(2);
+    const gradient = palette[i % palette.length];
+
+    petal.style.width = `${width}px`;
+    petal.style.height = `${height}px`;
+    petal.style.left = `${leftPct}%`;
+    petal.style.background = gradient;
+    petal.style.setProperty("--fall-duration", `${fallDuration}s`);
+    petal.style.setProperty("--sway-duration", `${swayDuration}s`);
+    petal.style.setProperty("--fall-delay", `${fallDelay}s`);
+    petal.style.setProperty("--drift-x", `${driftX}px`);
+    petal.style.setProperty("--rot-start", `${rotStart}deg`);
+    petal.style.setProperty("--rot-end", `${rotEnd}deg`);
+    petal.style.setProperty("--petal-opacity", opacity);
+
+    fragment.appendChild(petal);
+  }
+
+  container.appendChild(fragment);
+}
+
+initRosePetalShower();
+let petalResizeTimer = null;
+window.addEventListener("resize", () => {
+  clearTimeout(petalResizeTimer);
+  petalResizeTimer = setTimeout(initRosePetalShower, 250);
+}, { passive: true });

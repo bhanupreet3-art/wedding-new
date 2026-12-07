@@ -1858,3 +1858,62 @@ img, video {
 .story-media-box video {
   border-radius: 18px;
 }
+
+/* Live Rose Petal Shower Throughout the Website Background */
+.rose-petal-shower {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.rose-petal {
+  position: absolute;
+  top: -12%;
+  border-radius: 78% 22% 74% 26% / 68% 30% 70% 32%;
+  opacity: var(--petal-opacity, 0.52);
+  filter: drop-shadow(0 2px 4px rgba(145, 36, 58, 0.14));
+  will-change: transform, opacity;
+  animation:
+    rosePetalFall var(--fall-duration, 13s) linear var(--fall-delay, 0s) infinite,
+    rosePetalSway var(--sway-duration, 4.4s) ease-in-out var(--fall-delay, 0s) infinite alternate;
+}
+
+@keyframes rosePetalFall {
+  0% {
+    top: -10%;
+    opacity: 0;
+  }
+  12% {
+    opacity: var(--petal-opacity, 0.52);
+  }
+  88% {
+    opacity: var(--petal-opacity, 0.52);
+  }
+  100% {
+    top: 108%;
+    opacity: 0;
+  }
+}
+
+@keyframes rosePetalSway {
+  0% {
+    transform: translate3d(calc(var(--drift-x, 36px) * -0.5), 0, 0)
+      rotate3d(1, 0.5, 0.2, var(--rot-start, -28deg));
+  }
+  50% {
+    transform: translate3d(calc(var(--drift-x, 36px) * 0.45), 0, 0)
+      rotate3d(0.4, 1, 0.5, 18deg);
+  }
+  100% {
+    transform: translate3d(var(--drift-x, 36px), 0, 0)
+      rotate3d(0.8, 0.4, 1, var(--rot-end, 42deg));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rose-petal-shower {
+    display: none;
+  }
+}
