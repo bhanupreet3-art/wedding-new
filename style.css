@@ -1192,7 +1192,7 @@ img, video {
 .gharoli-lit-glow {
   position: absolute;
   left: 50%;
-  top: -5%;
+  top: -10%;
   width: 108px;
   height: 82px;
   z-index: 3;
