@@ -1214,7 +1214,7 @@ img, video {
 @media (max-width: 820px) {
   .gharoli-lit-glow {
     left: 50%;
-    top: 0%;
+    top: 5%;
     width: 86px;
     height: 66px;
   }
