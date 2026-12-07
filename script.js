@@ -495,16 +495,132 @@ function initSehra() {
 }
 initSehra();
 
-// Click-to-Play Silent Video Loops (Sagan, Baraat, Anand Karaj, Reception)
+// Click-to-Play Cutout Video Loops (Sagan, Baraat, Anand Karaj, Reception)
+// Removes black video backgrounds in real time via edge-connected flood-fill so the website background shows through
 function initClickStories() {
   document.querySelectorAll(".click-story-stage").forEach((stage) => {
     const videoSrc = stage.dataset.video;
     const videoEl = stage.querySelector(".story-video");
+    const canvasEl = stage.querySelector(".video-cutout-canvas");
     const chapter = stage.closest(".function-story");
     const sideBtn = chapter.querySelector("[data-toggle-anim]");
     const statusLabel = chapter.querySelector("[data-anim-status]");
 
     let videoErrored = false;
+    let rafId = null;
+    let cutoutEnabled = true;
+
+    const ctx = canvasEl ? canvasEl.getContext("2d", { willReadFrequently: true }) : null;
+    let visited = null;
+    let queue = null;
+    let lastW = 0;
+    let lastH = 0;
+
+    function processFrame() {
+      if (!videoEl || videoEl.paused || videoEl.ended || !ctx || !cutoutEnabled) {
+        rafId = null;
+        return;
+      }
+
+      if (videoEl.readyState >= 2 && videoEl.videoWidth > 0 && videoEl.videoHeight > 0) {
+        // Downscale processing buffer slightly for silky-smooth 60fps mobile performance
+        const maxDim = 420;
+        const scale = Math.min(1, maxDim / Math.max(videoEl.videoWidth, videoEl.videoHeight));
+        const w = Math.max(1, Math.round(videoEl.videoWidth * scale));
+        const h = Math.max(1, Math.round(videoEl.videoHeight * scale));
+
+        if (w !== lastW || h !== lastH) {
+          canvasEl.width = w;
+          canvasEl.height = h;
+          visited = new Uint8Array(w * h);
+          queue = new Int32Array(w * h);
+          lastW = w;
+          lastH = h;
+        }
+
+        ctx.drawImage(videoEl, 0, 0, w, h);
+
+        try {
+          const frame = ctx.getImageData(0, 0, w, h);
+          const data = frame.data;
+          visited.fill(0);
+
+          let head = 0;
+          let tail = 0;
+          const threshold = 34;
+
+          const enqueueIfBlack = (x, y) => {
+            const idx = y * w + x;
+            if (visited[idx]) return;
+            const p = idx * 4;
+            if (data[p] <= threshold && data[p + 1] <= threshold && data[p + 2] <= threshold) {
+              visited[idx] = 1;
+              queue[tail++] = idx;
+            }
+          };
+
+          // Seed flood-fill from all 4 outer edges so dark hair/beards inside the subject stay intact
+          for (let x = 0; x < w; x++) {
+            enqueueIfBlack(x, 0);
+            enqueueIfBlack(x, h - 1);
+          }
+          for (let y = 1; y < h - 1; y++) {
+            enqueueIfBlack(0, y);
+            enqueueIfBlack(w - 1, y);
+          }
+
+          while (head < tail) {
+            const idx = queue[head++];
+            const p = idx * 4;
+            data[p + 3] = 0;
+
+            const x = idx % w;
+            const y = (idx - x) / w;
+
+            if (x > 0) enqueueIfBlack(x - 1, y);
+            if (x < w - 1) enqueueIfBlack(x + 1, y);
+            if (y > 0) enqueueIfBlack(x, y - 1);
+            if (y < h - 1) enqueueIfBlack(x, y + 1);
+          }
+
+          // Softly feather 1px edge halo bordering transparent background
+          for (let y = 1; y < h - 1; y++) {
+            for (let x = 1; x < w - 1; x++) {
+              const idx = y * w + x;
+              if (visited[idx]) continue;
+              if (
+                visited[idx - 1] ||
+                visited[idx + 1] ||
+                visited[idx - w] ||
+                visited[idx + w]
+              ) {
+                const p = idx * 4;
+                const lum = (data[p] + data[p + 1] + data[p + 2]) / 3;
+                if (lum < 60) {
+                  data[p + 3] = Math.round((lum / 60) * 180);
+                }
+              }
+            }
+          }
+
+          ctx.putImageData(frame, 0, 0);
+          stage.classList.add("cutout-active");
+        } catch {
+          cutoutEnabled = false;
+          stage.classList.remove("cutout-active");
+          rafId = null;
+          return;
+        }
+      }
+
+      rafId = requestAnimationFrame(processFrame);
+    }
+
+    function startLoop() {
+      if (!rafId && cutoutEnabled && ctx) {
+        rafId = requestAnimationFrame(processFrame);
+      }
+    }
 
     if (videoSrc && videoEl) {
       videoEl.muted = true;
@@ -522,11 +638,12 @@ function initClickStories() {
         videoErrored = false;
         stage.classList.add("animating", "has-video");
         if (statusLabel) statusLabel.textContent = "Playing";
+        startLoop();
       });
 
       videoEl.addEventListener("error", () => {
         videoErrored = true;
-        stage.classList.remove("has-video");
+        stage.classList.remove("has-video", "cutout-active");
       });
     }
 
@@ -539,19 +656,22 @@ function initClickStories() {
           playPromise.then(() => {
             stage.classList.add("has-video");
             if (statusLabel) statusLabel.textContent = "Playing";
+            startLoop();
           }).catch(() => {
             videoEl.load();
             videoEl.play().then(() => {
               stage.classList.add("has-video");
               if (statusLabel) statusLabel.textContent = "Playing";
+              startLoop();
             }).catch(() => {
-              stage.classList.remove("has-video");
+              stage.classList.remove("has-video", "cutout-active");
               if (statusLabel) statusLabel.textContent = "Motion active";
             });
           });
         } else {
           stage.classList.add("has-video");
           if (statusLabel) statusLabel.textContent = "Playing";
+          startLoop();
         }
       } else {
         if (statusLabel) statusLabel.textContent = "Motion active";
