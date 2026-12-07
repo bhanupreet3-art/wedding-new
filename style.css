@@ -340,18 +340,64 @@ img, video {
 }
 
 .seal-row-with-emblems {
+  position: relative;
+  width: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: clamp(22px, 4vw, 38px);
+  gap: 24px;
   margin-bottom: 24px;
 }
 
-.seal-side-emblem {
-  font-size: clamp(1.9rem, 3.2vw, 2.5rem);
+.envelope-side-circle {
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  background: rgba(250, 245, 234, 0.72);
+  border: 1.5px solid rgba(138, 106, 68, 0.42);
+  box-shadow:
+    inset 0 2px 6px rgba(255, 252, 244, 0.85),
+    0 8px 20px rgba(82, 60, 32, 0.12);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: opacity 0.35s ease, transform 0.4s var(--ease);
+}
+
+.envelope-side-circle .sacred-symbol {
+  font-size: 2.15rem;
   line-height: 1;
   color: #6A231A;
-  text-shadow: 0 1px 0 rgba(255, 250, 240, 0.85);
+  text-shadow: 0 1px 0 rgba(255, 250, 240, 0.9);
+}
+
+@media (min-width: 821px) {
+  .envelope-side-circle.left-circle {
+    position: fixed;
+    left: clamp(48px, 14vw, 210px);
+    top: 50%;
+    transform: translateY(-50%);
+    width: 112px;
+    height: 112px;
+    z-index: 6;
+  }
+  .envelope-side-circle.right-circle {
+    position: fixed;
+    right: clamp(48px, 14vw, 210px);
+    top: 50%;
+    transform: translateY(-50%);
+    width: 112px;
+    height: 112px;
+    z-index: 6;
+  }
+  .envelope-side-circle .sacred-symbol {
+    font-size: 2.6rem;
+  }
+}
+
+#entry-gate.opening .envelope-side-circle {
+  opacity: 0;
 }
 
 .crimson-wax-seal {
@@ -1123,11 +1169,11 @@ img, video {
 .gharoli-lit-glow {
   position: absolute;
   left: 50%;
-  top: 5.5%;
-  width: 92px;
-  height: 70px;
+  top: 2.2%;
+  width: 76px;
+  height: 56px;
   z-index: 3;
-  transform: translate(-50%, -50%) scale(0.88);
+  transform: translate(-50%, -50%) scale(0.92);
   border-radius: 50%;
   pointer-events: none;
   opacity: 0;
@@ -1137,8 +1183,8 @@ img, video {
   background: radial-gradient(
     circle at 50% 55%,
     rgba(255, 255, 238, 1) 0%,
-    rgba(255, 224, 112, 0.96) 32%,
-    rgba(255, 174, 38, 0.64) 55%,
+    rgba(255, 224, 112, 0.96) 34%,
+    rgba(255, 174, 38, 0.64) 56%,
     rgba(255, 145, 20, 0) 78%
   );
   filter: drop-shadow(0 0 16px rgba(255, 205, 80, 0.98));
@@ -1146,8 +1192,8 @@ img, video {
 
 .gharoli-lit-glow .diya-flame-core {
   display: block;
-  width: 14px;
-  height: 22px;
+  width: 13px;
+  height: 20px;
   margin-top: 2px;
   border-radius: 50% 50% 50% 50% / 68% 68% 32% 32%;
   background: radial-gradient(ellipse at 50% 65%, #FFFFFF 0%, #FFF3B0 48%, #FF9E1B 100%);
@@ -1160,9 +1206,9 @@ img, video {
 @media (max-width: 820px) {
   .gharoli-lit-glow {
     left: 50%;
-    top: 5.8%;
-    width: 72px;
-    height: 54px;
+    top: 2.5%;
+    width: 64px;
+    height: 48px;
   }
   .gharoli-lit-glow .diya-flame-core {
     width: 11px;
