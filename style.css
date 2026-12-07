@@ -1479,6 +1479,23 @@ img, video {
   padding: 3px 10px;
   border-radius: 999px;
   color: var(--ink);
+  white-space: nowrap;
+}
+
+@media (max-width: 820px) {
+  .sehra-drop-zone-ring {
+    top: 24%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 68%;
+    height: 30%;
+    padding-top: 6px;
+  }
+  .sehra-drop-zone-ring span {
+    font-size: 0.56rem;
+    letter-spacing: 0.08em;
+    padding: 2px 7px;
+  }
 }
 
 .sehra-story-stage.drop-ready .sehra-drop-zone-ring {
