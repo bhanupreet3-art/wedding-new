@@ -123,9 +123,12 @@ function dismissGate(enableAudio) {
   }, 1450);
 }
 
-document.getElementById("enter-site-btn").addEventListener("click", () => {
-  dismissGate(true);
-});
+const enterSiteBtn = document.getElementById("enter-site-btn");
+if (enterSiteBtn) {
+  enterSiteBtn.addEventListener("click", () => {
+    dismissGate(true);
+  });
+}
 const sealBtn = document.getElementById("wax-seal-trigger");
 if (sealBtn) {
   sealBtn.addEventListener("click", () => {
