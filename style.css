@@ -1254,18 +1254,64 @@ img, video {
   background: rgba(106, 152, 119, 0.22);
 }
 
-.sehra-tray {
-  margin-top: 12px;
-  padding: 8px 10px;
-  border-radius: 12px;
+.sehra-side-by-side {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.sehra-side-by-side .sehra-story-stage {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.sehra-tray.sehra-beside-groom {
+  margin-top: 0;
+  flex: 0 0 128px;
+  padding: 12px 10px;
+  border-radius: 14px;
   background: var(--card);
   color: var(--ink);
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-strong);
+  box-shadow: 0 10px 24px rgba(28, 26, 24, 0.08);
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
   gap: 8px;
+  z-index: 4;
+}
+
+.sehra-quick-tie-btn {
+  padding: 7px 12px;
+  font-size: 0.64rem;
+  letter-spacing: 0.1em;
+  width: 100%;
+}
+
+.live-state-label.sehra-side-status {
+  color: var(--ink-soft);
+  font-size: 0.7rem;
+}
+
+@media (max-width: 820px) {
+  .sehra-side-by-side {
+    gap: 8px;
+  }
+  .sehra-tray.sehra-beside-groom {
+    flex: 0 0 96px;
+    padding: 8px 6px;
+    gap: 6px;
+  }
+  .sehra-tray.sehra-beside-groom .draggable-sehra {
+    width: 68px;
+    height: 42px;
+  }
+  .sehra-quick-tie-btn {
+    padding: 6px 8px;
+    font-size: 0.58rem;
+  }
 }
 
 .sehra-tray-label {

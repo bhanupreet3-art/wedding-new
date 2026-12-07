@@ -266,32 +266,18 @@
     <!-- CHAPTER 5: Sehrabandi & Gurchari (Drag sehra.png onto turban -> blink to after sehrabandi.png) -->
     <section id="chapter-5" class="story-chapter function-story" data-event-id="sehrabandi" data-audio="sehrabandi.mp3" data-label="Sehrabandi &amp; Gurchari">
       <div class="split-story-layout">
-        <div class="split-media-pane">
+        <div class="split-media-pane sehra-side-by-side">
           <div class="story-media-box sehra-story-stage" id="sehra-drop-zone">
-        <img src="before sehrabandi.png" alt="Before Sehrabandi" class="sehra-before-photo" id="sehra-before-photo" />
-        <img src="after sehrabandi.png" alt="After Sehrabandi" class="sehra-after-photo" id="sehra-after-photo" />
-        <div class="sehra-drop-zone-ring" id="sehra-drop-ring" aria-hidden="true">
-          <span>Place Sehra Here</span>
-        </div>
-      </div>
-        </div>
-        <div class="split-text-pane">
-          <div class="story-copy-col">
-          <p class="story-day-tag">Day 2 &bull; Sunday, 4th April 2027 &bull; 9:00 AM</p>
-          <h2 class="story-heading">Sehrabandi &amp; Gurchari</h2>
-          <p class="story-text">
-            Tying the sehra and preparing for the morning procession. Drag the sehra over the top of the turban and release—it will appear in a blink.
-          </p>
-          <div class="story-meta-line">
-            <span>Gurudwara Sadh Sangat, Sector 41, Gurugram</span>
-            <a href="https://maps.app.goo.gl/S7gJMZr1bETGNuM68" target="_blank" rel="noopener noreferrer" class="text-link">Maps &rarr;</a>
+            <img src="before sehrabandi.png" alt="Before Sehrabandi" class="sehra-before-photo" id="sehra-before-photo" />
+            <img src="after sehrabandi.png" alt="After Sehrabandi" class="sehra-after-photo" id="sehra-after-photo" />
+            <div class="sehra-drop-zone-ring" id="sehra-drop-ring" aria-hidden="true">
+              <span>Place Sehra Here</span>
+            </div>
           </div>
 
-          <div class="sehra-tray">
-            <div>
-              <p class="sehra-tray-label">Drag Sehra Over Turban</p>
-              <p class="sehra-tray-hint">Drop on the head to blink into the full sehra look</p>
-            </div>
+          <div class="sehra-tray sehra-beside-groom">
+            <p class="sehra-tray-label">Tie the Sehra</p>
+            <p class="sehra-tray-hint">Drag onto turban</p>
             <img
               src="sehra.png"
               alt="Drag sehra onto turban"
@@ -299,13 +285,23 @@
               class="draggable-sehra"
               draggable="false"
             />
-          </div>
-
-          <div class="story-controls-row">
-            <span class="live-state-label" id="sehra-status">Ready to tie</span>
+            <button type="button" class="pill-btn small-pill solid-pill sehra-quick-tie-btn" id="tie-sehra-btn">Tie Sehra</button>
+            <span class="live-state-label sehra-side-status" id="sehra-status">Ready to tie</span>
             <button type="button" class="text-link" id="reset-sehra-btn">Reset sehra</button>
           </div>
         </div>
+        <div class="split-text-pane">
+          <div class="story-copy-col">
+            <p class="story-day-tag">Day 2 &bull; Sunday, 4th April 2027 &bull; 9:00 AM</p>
+            <h2 class="story-heading">Sehrabandi &amp; Gurchari</h2>
+            <p class="story-text">
+              Tying the sehra and preparing for the morning procession. Drag the sehra over the top of the turban or tap Tie Sehra beside the groom.
+            </p>
+            <div class="story-meta-line">
+              <span>Gurudwara Sadh Sangat, Sector 41, Gurugram</span>
+              <a href="https://maps.app.goo.gl/S7gJMZr1bETGNuM68" target="_blank" rel="noopener noreferrer" class="text-link">Maps &rarr;</a>
+            </div>
+          </div>
         </div>
       </div>
     </section>

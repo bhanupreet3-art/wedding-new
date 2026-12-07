@@ -419,8 +419,21 @@ window.addEventListener("resize", () => {
 function initSehra() {
   const sehra = document.getElementById("draggable-sehra");
   const zone = document.getElementById("sehra-drop-zone");
+  const tieBtn = document.getElementById("tie-sehra-btn");
   const resetBtn = document.getElementById("reset-sehra-btn");
   const statusEl = document.getElementById("sehra-status");
+
+  function tieNow() {
+    zone.classList.remove("drop-ready", "drop-hover");
+    zone.classList.add("tied");
+    sehra.classList.add("done");
+    sehra.classList.remove("dragging");
+    statusEl.textContent = "Tied in a blink";
+  }
+
+  if (tieBtn) {
+    tieBtn.addEventListener("click", tieNow);
+  }
 
   let active = false;
   let dx = 0;
