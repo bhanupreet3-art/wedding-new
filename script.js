@@ -117,10 +117,10 @@ function dismissGate(enableAudio) {
   entryGate.classList.add("opening");
   setTimeout(() => {
     entryGate.classList.add("hidden");
-  }, 420);
+  }, 780);
   setTimeout(() => {
     entryGate.style.display = "none";
-  }, 1050);
+  }, 1450);
 }
 
 document.getElementById("enter-site-btn").addEventListener("click", () => {
