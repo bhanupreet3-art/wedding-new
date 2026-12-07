@@ -647,7 +647,7 @@ img, video {
 /* Right-Side Designer Scroll Tab */
 .designer-scroll-tab {
   position: fixed;
-  right: 14px;
+  right: 18px;
   top: 50%;
   transform: translateY(-50%);
   z-index: 95;
@@ -662,25 +662,26 @@ img, video {
   position: relative;
   display: flex;
   flex-direction: column;
-  align-items: flex-end;
-  gap: 8px;
-  padding: 10px 8px;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 6px;
   border-radius: 999px;
-  background: rgba(250, 248, 245, 0.84);
+  background: rgba(246, 251, 247, 0.88);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid var(--line-strong);
-  box-shadow: 0 10px 28px rgba(28, 26, 24, 0.08);
+  border: 1px solid rgba(63, 107, 75, 0.22);
+  box-shadow: 0 6px 18px rgba(28, 42, 30, 0.08);
 }
 
 .scroll-rail-track {
   position: absolute;
-  right: 14px;
-  top: 16px;
-  bottom: 16px;
+  left: 50%;
+  top: 12px;
+  bottom: 44px;
   width: 2px;
+  transform: translateX(-50%);
   border-radius: 999px;
-  background: rgba(28, 26, 24, 0.12);
+  background: rgba(63, 107, 75, 0.14);
   overflow: hidden;
   pointer-events: none;
 }
@@ -696,48 +697,54 @@ img, video {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  align-items: center;
+  gap: 4px;
   position: relative;
   z-index: 2;
 }
 
 .scroll-step {
+  position: relative;
   display: flex;
   align-items: center;
-  justify-content: flex-end;
-  gap: 8px;
-  padding: 1px 0;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
 }
 
 .step-label {
+  position: absolute;
+  right: 22px;
+  top: 50%;
+  transform: translateY(-50%) translateX(4px);
   opacity: 0;
-  transform: translateX(6px);
-  transition: opacity 0.2s ease, transform 0.2s ease;
-  font-size: 0.64rem;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  font-size: 0.62rem;
   font-weight: 500;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--ink);
   background: var(--card);
   border: 1px solid var(--line);
-  padding: 2px 8px;
+  padding: 2px 7px;
   border-radius: 999px;
   white-space: nowrap;
   pointer-events: none;
+  box-shadow: 0 4px 12px rgba(28, 26, 24, 0.08);
 }
 
 .scroll-step:hover .step-label,
 .scroll-step.active .step-label {
   opacity: 1;
-  transform: translateX(0);
+  transform: translateY(-50%) translateX(0);
 }
 
 .step-dot {
-  width: 8px;
-  height: 8px;
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
-  background: rgba(28, 26, 24, 0.24);
-  border: 1.5px solid var(--ivory);
+  background: rgba(63, 107, 75, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.8);
   transition: transform 0.2s ease, background-color 0.2s ease;
 }
 
@@ -747,23 +754,79 @@ img, video {
 }
 
 .scroll-active-badge {
+  display: none;
+}
+
+.scroll-wax-seal {
+  position: relative;
+  width: 34px;
+  height: 34px;
   margin-top: 2px;
-  font-family: var(--serif);
+  border-radius: 47% 53% 49% 51% / 52% 46% 54% 48%;
+  background:
+    radial-gradient(circle at 28% 24%, rgba(255, 174, 158, 0.35) 0%, rgba(255, 174, 158, 0) 45%),
+    radial-gradient(circle at 34% 30%, #C43B2E 0%, #8E1F16 60%, #520B06 100%);
+  box-shadow:
+    inset 0 2px 5px rgba(255, 212, 200, 0.42),
+    inset 0 -3px 6px rgba(28, 2, 1, 0.8),
+    0 4px 10px rgba(58, 9, 5, 0.28);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.25s var(--ease), box-shadow 0.25s ease;
+  z-index: 3;
+}
+
+.scroll-wax-seal:hover {
+  transform: scale(1.08);
+  box-shadow:
+    inset 0 2px 6px rgba(255, 220, 210, 0.5),
+    inset 0 -3px 6px rgba(28, 2, 1, 0.85),
+    0 6px 14px rgba(58, 9, 5, 0.36);
+}
+
+.scroll-seal-monogram {
+  font-family: 'Great Vibes', var(--serif);
   font-size: 0.78rem;
-  letter-spacing: 0.04em;
-  color: var(--accent);
-  padding: 2px 6px;
-  text-align: right;
-  white-space: nowrap;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  color: #FFF0DF;
+  text-shadow: 0 -1px 1px rgba(26, 2, 1, 0.9);
+  display: inline-flex;
+  align-items: baseline;
+  gap: 1px;
+}
+
+.scroll-seal-monogram .s-mono-amp {
+  font-family: 'Great Vibes', var(--serif);
+  font-size: 0.56rem;
 }
 
 @media (max-width: 640px) {
   .designer-scroll-tab {
     right: 6px;
   }
+  .scroll-rail-wrap {
+    padding: 8px 5px;
+    gap: 6px;
+  }
+  .scroll-rail-track {
+    bottom: 36px;
+  }
   .scroll-active-badge,
   .step-label {
     display: none;
+  }
+  .scroll-wax-seal {
+    width: 26px;
+    height: 26px;
+  }
+  .scroll-seal-monogram {
+    font-size: 0.62rem;
+  }
+  .scroll-seal-monogram .s-mono-amp {
+    font-size: 0.44rem;
   }
 }
 

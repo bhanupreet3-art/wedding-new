@@ -926,3 +926,10 @@ window.addEventListener("resize", () => {
   clearTimeout(petalResizeTimer);
   petalResizeTimer = setTimeout(initRosePetalShower, 250);
 }, { passive: true });
+
+const scrollWaxSealBtn = document.getElementById("scroll-wax-seal-btn");
+if (scrollWaxSealBtn) {
+  scrollWaxSealBtn.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+}
