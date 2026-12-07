@@ -255,7 +255,7 @@ setInterval(tickCountdown, 1000);
 
 // Sagan is now handled by initClickStories() using sagan.mp4
 
-// Gharoli: Click to lit gharoli -> after gharoli.png with lit glow
+// Gharoli: Click to glow diya -> shows after gharoli.gif
 function initGharoliLit() {
   const stage = document.getElementById("gharoli-reveal-stage");
   const btn = document.getElementById("lit-gharoli-btn");
@@ -264,12 +264,12 @@ function initGharoliLit() {
 
   function lit() {
     stage.classList.add("engaged");
-    statusEl.textContent = "Gharoli lit & glowing";
+    statusEl.textContent = "Diya glowing";
   }
 
   function reset() {
     stage.classList.remove("engaged");
-    statusEl.textContent = "Awaiting light";
+    statusEl.textContent = "Tap to glow";
   }
 
   btn.addEventListener("click", lit);
