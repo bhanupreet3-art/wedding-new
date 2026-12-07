@@ -1121,22 +1121,30 @@ img, video {
 
 .gharoli-lit-glow {
   position: absolute;
-  left: 50%;
-  top: 12%;
-  width: 136px;
-  height: 88px;
+  left: 46.5%;
+  top: 6.5%;
+  width: 84px;
+  height: 62px;
   z-index: 3;
-  transform: translate(-50%, -50%) scale(0.75);
+  transform: translate(-50%, -50%) scale(0.8);
   border-radius: 50%;
   pointer-events: none;
   opacity: 0;
   background: radial-gradient(
     ellipse at center,
-    rgba(255, 248, 214, 0.98) 0%,
-    rgba(255, 196, 86, 0.82) 45%,
-    rgba(255, 196, 86, 0) 76%
+    rgba(255, 252, 224, 1) 0%,
+    rgba(255, 210, 96, 0.88) 42%,
+    rgba(255, 174, 52, 0) 75%
   );
-  filter: blur(5px);
+  filter: blur(4px);
+}
+
+@media (max-width: 820px) {
+  .gharoli-lit-glow {
+    top: 7%;
+    width: 68px;
+    height: 50px;
+  }
 }
 
 .toggle-reveal-stage.engaged .gharoli-lit-glow {
