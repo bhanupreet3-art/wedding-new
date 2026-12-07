@@ -676,14 +676,15 @@ img, video {
 .scroll-rail-track {
   position: absolute;
   left: 50%;
-  top: 12px;
-  bottom: 44px;
+  top: 14px;
+  bottom: 14px;
   width: 2px;
   transform: translateX(-50%);
   border-radius: 999px;
-  background: rgba(63, 107, 75, 0.14);
-  overflow: hidden;
+  background: rgba(63, 107, 75, 0.16);
+  overflow: visible;
   pointer-events: none;
+  z-index: 3;
 }
 
 .scroll-rail-fill {
@@ -758,10 +759,11 @@ img, video {
 }
 
 .scroll-wax-seal {
-  position: relative;
-  width: 34px;
-  height: 34px;
-  margin-top: 2px;
+  position: absolute;
+  left: 50%;
+  top: var(--seal-pos, 0%);
+  width: 32px;
+  height: 32px;
   border-radius: 47% 53% 49% 51% / 52% 46% 54% 48%;
   background:
     radial-gradient(circle at 28% 24%, rgba(255, 174, 158, 0.35) 0%, rgba(255, 174, 158, 0) 45%),
@@ -773,12 +775,14 @@ img, video {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: transform 0.25s var(--ease), box-shadow 0.25s ease;
-  z-index: 3;
+  transform: translate(-50%, -50%);
+  transition: top 0.14s linear, transform 0.2s var(--ease), box-shadow 0.25s ease;
+  pointer-events: auto;
+  z-index: 4;
 }
 
 .scroll-wax-seal:hover {
-  transform: scale(1.08);
+  transform: translate(-50%, -50%) scale(1.08);
   box-shadow:
     inset 0 2px 6px rgba(255, 220, 210, 0.5),
     inset 0 -3px 6px rgba(28, 2, 1, 0.85),
@@ -819,8 +823,8 @@ img, video {
     display: none;
   }
   .scroll-wax-seal {
-    width: 26px;
-    height: 26px;
+    width: 24px;
+    height: 24px;
   }
   .scroll-seal-monogram {
     font-size: 0.62rem;

@@ -156,6 +156,8 @@ const trackedTargets = [
   { id: "families-section", name: "Families" }
 ];
 
+const scrollWaxSealBtn = document.getElementById("scroll-wax-seal-btn");
+
 function updateDesignerScrollTab() {
   const docHeight = document.documentElement.scrollHeight - window.innerHeight;
   const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
@@ -165,11 +167,19 @@ function updateDesignerScrollTab() {
 
   const probeY = window.scrollY + window.innerHeight * 0.36;
   let current = trackedTargets[0];
-  for (const item of trackedTargets) {
+  let currentIdx = 0;
+  trackedTargets.forEach((item, idx) => {
     const el = document.getElementById(item.id);
     if (el && el.offsetTop <= probeY) {
       current = item;
+      currentIdx = idx;
     }
+  });
+
+  if (scrollWaxSealBtn) {
+    const stepRatio = trackedTargets.length > 1 ? (currentIdx / (trackedTargets.length - 1)) * 100 : 0;
+    const blendedPos = Math.min(100, Math.max(0, stepRatio * 0.75 + pct * 0.25));
+    scrollWaxSealBtn.style.setProperty("--seal-pos", `${blendedPos}%`);
   }
 
   if (scrollBadge && current) {
@@ -927,7 +937,8 @@ window.addEventListener("resize", () => {
   petalResizeTimer = setTimeout(initRosePetalShower, 250);
 }, { passive: true });
 
-const scrollWaxSealBtn = document.getElementById("scroll-wax-seal-btn");
+
+
 if (scrollWaxSealBtn) {
   scrollWaxSealBtn.addEventListener("click", () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
