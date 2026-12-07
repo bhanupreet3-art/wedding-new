@@ -1182,15 +1182,13 @@ img, video {
 }
 
 .click-story-stage .story-still,
-.click-story-stage .story-video,
-.click-story-stage .video-cutout-canvas {
+.click-story-stage .story-video {
   width: 100%;
   height: 100%;
   object-fit: contain;
 }
 
-.click-story-stage .story-video,
-.click-story-stage .video-cutout-canvas {
+.click-story-stage .story-video {
   position: absolute;
   inset: 0;
   opacity: 0;
@@ -1202,17 +1200,7 @@ img, video {
   animation: storyMotion 2.4s ease-in-out infinite alternate;
 }
 
-/* When cutout canvas keying is active, show the transparent canvas and keep raw video hidden */
-.click-story-stage.animating.has-video.cutout-active .video-cutout-canvas {
-  opacity: 1;
-}
-
-.click-story-stage.animating.has-video.cutout-active .story-video {
-  opacity: 0;
-}
-
-/* Fallback if canvas pixel read is blocked (e.g. local file://) */
-.click-story-stage.animating.has-video:not(.cutout-active) .story-video {
+.click-story-stage.animating.has-video .story-video {
   opacity: 1;
 }
 
