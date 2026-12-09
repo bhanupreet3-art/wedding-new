@@ -1928,14 +1928,14 @@ img, video {
   }
 }
 
-/* Zoom sagan.mp4 to align with before sagan.png */
+/* Natural scale for sagan.mp4 */
 .sagan-video-stage {
   overflow: hidden;
   border-radius: 18px;
 }
 
 .sagan-video-stage .story-video {
-  transform: scale(1.7);
+  transform: none;
   transform-origin: center center;
 }
 
