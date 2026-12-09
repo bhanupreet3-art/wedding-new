@@ -1484,6 +1484,8 @@ img, video {
 
 .click-story-stage.animating.has-video .story-video {
   opacity: 1;
+  mix-blend-mode: multiply;
+  filter: contrast(1.04) saturate(1.08);
 }
 
 .click-story-stage.animating.has-video .story-still {
