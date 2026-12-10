@@ -1950,70 +1950,26 @@ img, video {
   transform-origin: center center;
 }
 
-/* Add to Calendar Section */
-.calendar-master-bar {
+/* Single Combined Add to Calendar Section */
+.single-calendar-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 26px;
+}
+
+.single-calendar-top {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 14px;
-  margin-bottom: 24px;
-  padding: 16px 20px;
-  border-radius: 14px;
-  background: var(--card);
-  border: 1px solid var(--line);
-}
-
-.calendar-events-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 16px;
-}
-
-.cal-event-card {
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  padding: 18px 20px;
-  display: flex;
-  flex-direction: column;
   justify-content: space-between;
-  gap: 12px;
+  gap: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
 }
 
-.cal-event-day {
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--accent);
-}
-
-.cal-event-title {
-  font-family: var(--serif);
-  font-size: 1.42rem;
-  font-weight: 500;
-  line-height: 1.15;
-  color: var(--ink);
-  margin-top: 2px;
-}
-
-.cal-event-venue {
-  font-size: 0.82rem;
-  color: var(--ink-soft);
-  margin-top: 4px;
-}
-
-.cal-event-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 6px;
-}
-
-.cal-event-actions .pill-btn {
-  padding: 7px 14px;
-  font-size: 0.66rem;
-  letter-spacing: 0.1em;
+.single-cal-list {
+  margin-top: 14px;
 }
 
 /* Admin Tabs & Function Editor */

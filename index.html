@@ -597,12 +597,19 @@
           <p class="box-copy" style="margin-top: 8px;" data-bind="sec_cal_copy">Save all wedding ceremonies at once or add individual functions directly to Google Calendar, Apple Calendar, or Outlook.</p>
         </div>
 
-        <div class="calendar-master-bar">
-          <button type="button" id="download-all-ics-btn" class="pill-btn solid-pill">Download All 8 Functions (.ICS)</button>
-          <span class="muted-text">Works with Apple Calendar, Google Calendar &amp; Outlook</span>
+        <div class="single-calendar-card">
+          <div class="single-calendar-top">
+            <div>
+              <p class="box-kicker">Complete Wedding Schedule</p>
+              <h3 class="box-title">All 8 Functions Included</h3>
+              <p class="box-copy">One calendar download includes every function&apos;s date, time, venue, and Google Maps link.</p>
+            </div>
+            <div class="inline-btns" style="margin-top: 0;">
+              <button type="button" id="download-all-ics-btn" class="pill-btn solid-pill">Add to Calendar (.ICS)</button>
+            </div>
+          </div>
+          <ul id="calendar-all-summary-list" class="clean-list single-cal-list"></ul>
         </div>
-
-        <div id="calendar-events-grid" class="calendar-events-grid"></div>
       </div>
     </section>
   </main>

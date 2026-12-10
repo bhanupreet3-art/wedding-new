@@ -804,35 +804,14 @@ function downloadICS(filename, eventsArray) {
 }
 
 function renderCalendarSection(s) {
-  const grid = document.getElementById("calendar-events-grid");
-  if (!grid) return;
+  const listEl = document.getElementById("calendar-all-summary-list");
+  if (!listEl) return;
   const evMap = s.events || DEFAULT_EVENTS;
 
-  grid.innerHTML = FUNCTION_META.map((meta) => {
+  listEl.innerHTML = FUNCTION_META.map((meta) => {
     const ev = { ...DEFAULT_EVENTS[meta.id], ...(evMap[meta.id] || {}), id: meta.id };
-    const gcalUrl = buildGoogleCalendarUrl(ev);
-    return `
-      <div class="cal-event-card">
-        <div>
-          <p class="cal-event-day">${esc(ev.day)}</p>
-          <h3 class="cal-event-title">${esc(ev.title)}</h3>
-          <p class="cal-event-venue">${esc(ev.venue)}</p>
-        </div>
-        <div class="cal-event-actions">
-          <a href="${esc(gcalUrl)}" target="_blank" rel="noopener noreferrer" class="pill-btn solid-pill">Google Calendar</a>
-          <button type="button" class="pill-btn" data-ics-single="${esc(meta.id)}">Apple / Outlook (.ICS)</button>
-        </div>
-      </div>
-    `;
+    return `<li><strong>${esc(ev.title)}:</strong> ${esc(ev.day)} &bull; ${esc(ev.venue)}</li>`;
   }).join("");
-
-  grid.querySelectorAll("[data-ics-single]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const id = btn.dataset.icsSingle;
-      const ev = { ...DEFAULT_EVENTS[id], ...((s.events && s.events[id]) || {}), id };
-      downloadICS(`garbha-${id}.ics`, [ev]);
-    });
-  });
 }
 
 const downloadAllIcsBtn = document.getElementById("download-all-ics-btn");
