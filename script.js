@@ -22,11 +22,135 @@ const firebaseConfig = {
 };
 
 const ADMIN_PIN = "5238";
+
+const FUNCTION_META = [
+  { id: "sagan", num: "01", hasBtn: true },
+  { id: "mehendi", num: "02", hasBtn: false },
+  { id: "gharoli", num: "03", hasBtn: true },
+  { id: "haldi", num: "04", hasBtn: false },
+  { id: "sehrabandi", num: "05", hasBtn: true },
+  { id: "baraat", num: "06", hasBtn: true },
+  { id: "anandkaraj", num: "07", hasBtn: true },
+  { id: "reception", num: "08", hasBtn: true }
+];
+
+const DEFAULT_EVENTS = {
+  sagan: {
+    day: "Day 1 • Saturday, 3rd April 2027 • 1:00 PM",
+    title: "Sagan & Engagement",
+    desc: "We open the celebrations with rings, warm blessings, and quiet joy. Click to engage the couple forever together.",
+    venue: "Guglana's 160/55, Sector 55, Gurugram",
+    maps: "https://maps.app.goo.gl/eP9VTfxNcYAiyyVj7",
+    btn: "Click to engage the couple forever together",
+    start: "2027-04-03T13:00",
+    end: "2027-04-03T16:00"
+  },
+  mehendi: {
+    day: "Day 1 • Saturday, 3rd April 2027 • 7:00 PM",
+    title: "Mehndi",
+    desc: "Evening hues of henna, conversation, and celebratory rhythm. Scratch across the screen to apply the mehndi pattern.",
+    venue: "Guglana's 160/55, Sector 55, Gurugram",
+    maps: "https://maps.app.goo.gl/eP9VTfxNcYAiyyVj7",
+    btn: "",
+    start: "2027-04-03T19:00",
+    end: "2027-04-03T20:00"
+  },
+  gharoli: {
+    day: "Day 1 • Saturday, 3rd April 2027 • 8:00 PM",
+    title: "Ladies Sangeet & Gharoli",
+    desc: "Songs, dances, and the sacred earthen pitcher ritual carrying water for the wedding morning. Click to glow the diya on top.",
+    venue: "Guglana's 160/55, Sector 55, Gurugram",
+    maps: "https://maps.app.goo.gl/eP9VTfxNcYAiyyVj7",
+    btn: "Click to glow diya",
+    start: "2027-04-03T20:00",
+    end: "2027-04-03T23:30"
+  },
+  haldi: {
+    day: "Day 2 • Sunday, 4th April 2027 • 7:00 AM",
+    title: "Haldi & Vatna",
+    desc: "First light of Sunday morning—fragrant haldi and vatna blessed by family. Scratch the screen to bring the golden glow through.",
+    venue: "Gurudwara Sadh Sangat, Sector 41, Gurugram",
+    maps: "https://maps.app.goo.gl/S7gJMZr1bETGNuM68",
+    btn: "",
+    start: "2027-04-04T07:00",
+    end: "2027-04-04T08:30"
+  },
+  sehrabandi: {
+    day: "Day 2 • Sunday, 4th April 2027 • 9:00 AM",
+    title: "Sehrabandi & Gurchari",
+    desc: "Tying the sehra and preparing for the morning procession. Drag the sehra over the top of the turban or tap Tie Sehra beside the groom.",
+    venue: "Gurudwara Sadh Sangat, Sector 41, Gurugram",
+    maps: "https://maps.app.goo.gl/S7gJMZr1bETGNuM68",
+    btn: "Tie Sehra",
+    start: "2027-04-04T09:00",
+    end: "2027-04-04T10:30"
+  },
+  baraat: {
+    day: "Day 2 • Sunday, 4th April 2027 • 11:00 AM",
+    title: "Baraat",
+    desc: "Joyful steps, lively beats, and celebration on the way to the Gurudwara. Click to make people dance.",
+    venue: "Gurudwara Sadh Sangat, Sector 41, Gurugram",
+    maps: "https://maps.app.goo.gl/S7gJMZr1bETGNuM68",
+    btn: "Click to make people dance",
+    start: "2027-04-04T11:00",
+    end: "2027-04-04T12:45"
+  },
+  anandkaraj: {
+    day: "Day 2 • Sunday, 4th April 2027 • 1:00 PM",
+    title: "Anand Karaj",
+    desc: "Our sacred union in the presence of Guru Granth Sahib Ji, family, and elders. Click to bring the moment to life.",
+    venue: "Gurudwara Sadh Sangat, Sector 41, Gurugram",
+    maps: "https://maps.app.goo.gl/S7gJMZr1bETGNuM68",
+    btn: "Click to witness & celebrate",
+    start: "2027-04-04T13:00",
+    end: "2027-04-04T15:00"
+  },
+  reception: {
+    day: "Day 2 • Sunday, 4th April 2027 • 8:00 PM",
+    title: "Reception",
+    desc: "An unhurried evening to celebrate, dine, and dance together. Click to make people dance.",
+    venue: "Gurudwara Sadh Sangat, Sector 41, Gurugram",
+    maps: "https://maps.app.goo.gl/S7gJMZr1bETGNuM68",
+    btn: "Click to make people dance",
+    start: "2027-04-04T20:00",
+    end: "2027-04-04T23:30"
+  }
+};
+
 const DEFAULT_SETTINGS = {
   liveUpdate: "Welcome to #GarBha — Bhanupreet & Garvita on April 3–4, 2027 in Gurugram.",
   youtubeUrl: "",
   day1Gallery: "https://site.fotoowl.ai/pww3iq/gallery/407510?share_key=545051",
-  day2Gallery: "https://site.fotoowl.ai/33c7bw/gallery/407511?share_key=987759"
+  day2Gallery: "https://site.fotoowl.ai/33c7bw/gallery/407511?share_key=987759",
+  gateKicker: "#GarBha • Bhanupreet & Garvita • 3–4 Apr 2027",
+  heroMeta: "Gurugram • Saturday, 3rd April & Sunday, 4th April 2027",
+  heroNames: "Bhanupreet <span>&amp;</span> Garvita",
+  heroNarrative: "Scroll through each chapter as a full story card. Every moment carries its own soundtrack, venue trail, and tactile gesture—from engaging the couple and lighting gharoli, to scratching mehendi and haldi, to dragging the sehra over the turban in a blink.",
+  countdownSub: "Until Sagan & Engagement • Saturday, April 3, 2027 at 1:00 PM",
+  sec_gallery_title: "Face-Scan Photos & Live Stream",
+  box_fotoowl_copy: "Scan your face on FotoOwl to find all your photos from Day 1 and Day 2.",
+  sec_blessings_title: "Blessing Wall",
+  sec_rsvp_title: "Shagun QR & RSVP",
+  box_shagun_copy: "Scan below to send shagun.",
+  sec_fam_title: "Our Families",
+  fam_groom_kicker: "Groom's Family • Bhanupreet Singh",
+  fam_groom_lines: [
+    "Parents: Sardar Harjeet Singh & Sardarni Surinder Kaur",
+    "Brother & Bhabhi: Sardar Harshdeep Singh & Sardarni Simran Kaur",
+    "Nephew: Sardar Ikman Singh",
+    "Sister & Jija Ji: Sardarni Gagandeep Kaur & Sardar Manjeet Singh",
+    "Nephew (Bhanja): S. Gurnoor Singh",
+    "Pets: Maceo (Golden Retriever) & Mello"
+  ].join("\n"),
+  fam_bride_kicker: "Bride's Family • Garvita Mehrotra",
+  fam_bride_lines: [
+    "Parents: Ramji Mehrotra & Rohini Mehrotra",
+    "Brother: Arnav Mehrotra"
+  ].join("\n"),
+  sec_cal_title: "Add Events to Your Calendar",
+  sec_cal_copy: "Save all wedding ceremonies at once or add individual functions directly to Google Calendar, Apple Calendar, or Outlook.",
+  footer_text: "#GarBha • April 3–4, 2027",
+  events: JSON.parse(JSON.stringify(DEFAULT_EVENTS))
 };
 
 let db = null;
@@ -43,6 +167,7 @@ let currentLabel = "Main Theme";
 let switchDebounceTimer = null;
 let rsvpCache = [];
 let blessingsCache = [];
+let currentSettings = JSON.parse(JSON.stringify(DEFAULT_SETTINGS));
 
 const audioEl = document.getElementById("wedding-audio");
 const audioBtn = document.getElementById("audio-toggle-btn");
@@ -123,12 +248,6 @@ function dismissGate(enableAudio) {
   }, 1450);
 }
 
-const enterSiteBtn = document.getElementById("enter-site-btn");
-if (enterSiteBtn) {
-  enterSiteBtn.addEventListener("click", () => {
-    dismissGate(true);
-  });
-}
 const sealBtn = document.getElementById("wax-seal-trigger");
 if (sealBtn) {
   sealBtn.addEventListener("click", () => {
@@ -153,7 +272,8 @@ const trackedTargets = [
   { id: "guest-notes", name: "Live & Photos" },
   { id: "blessings", name: "Blessings" },
   { id: "rsvp-section", name: "Shagun & RSVP" },
-  { id: "families-section", name: "Families" }
+  { id: "families-section", name: "Families" },
+  { id: "calendar-section", name: "Calendar" }
 ];
 
 const scrollWaxSealBtn = document.getElementById("scroll-wax-seal-btn");
@@ -188,6 +308,12 @@ function updateDesignerScrollTab() {
 
   scrollSteps.forEach((step) => {
     step.classList.toggle("active", current && step.dataset.target === current.id);
+  });
+}
+
+if (scrollWaxSealBtn) {
+  scrollWaxSealBtn.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
   });
 }
 
@@ -251,10 +377,10 @@ if ("IntersectionObserver" in window) {
   audioChapters.forEach((sec) => observer.observe(sec));
 }
 
-// Countdown to Saturday, April 3, 2027 at 1:00 PM IST
-const targetTime = new Date("2027-04-03T13:00:00+05:30").getTime();
+// Countdown to Sagan & Engagement
+let countdownTargetTime = new Date("2027-04-03T13:00:00+05:30").getTime();
 function tickCountdown() {
-  const diff = Math.max(0, targetTime - Date.now());
+  const diff = Math.max(0, countdownTargetTime - Date.now());
   document.getElementById("cd-days").textContent = String(Math.floor(diff / 86400000)).padStart(3, "0");
   document.getElementById("cd-hours").textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, "0");
   document.getElementById("cd-mins").textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, "0");
@@ -263,9 +389,7 @@ function tickCountdown() {
 tickCountdown();
 setInterval(tickCountdown, 1000);
 
-// Sagan is now handled by initClickStories() using sagan.mp4
-
-// Gharoli: Click to glow diya -> shows after gharoli.gif
+// Gharoli: Click to glow diya
 function initGharoliLit() {
   const stage = document.getElementById("gharoli-reveal-stage");
   const btn = document.getElementById("lit-gharoli-btn");
@@ -287,7 +411,7 @@ function initGharoliLit() {
 }
 initGharoliLit();
 
-// Scratch Stages (Mehendi, Haldi) — fits full image without clipping
+// Scratch Stages (Mehendi, Haldi)
 function initScratch() {
   document.querySelectorAll(".scratch-stage").forEach((stage) => {
     const beforeFile = stage.dataset.before;
@@ -466,7 +590,7 @@ function initSehra() {
     sehra.style.top = "";
     sehra.style.width = "";
     sehra.style.height = "";
-    statusEl.textContent = "Ready to tie";
+    statusEl.textContent = "Drag or tap Tie Sehra";
   }
 
   sehra.addEventListener("pointerdown", (e) => {
@@ -607,12 +731,141 @@ qrImg.addEventListener("load", () => {
   qrEmpty.classList.remove("visible");
 });
 
+// Calendar Helpers (Google Calendar URL & .ICS file generator)
+function formatICSDateIST(localISO) {
+  // Input like "2027-04-03T13:00" -> IST (+05:30) converted to UTC YYYYMMDDTHHMMSSZ
+  const dt = new Date(`${localISO}:00+05:30`);
+  if (Number.isNaN(dt.getTime())) return "20270403T073000Z";
+  return dt.toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
+}
+
+function buildGoogleCalendarUrl(ev) {
+  const startUtc = formatICSDateIST(ev.start);
+  const endUtc = formatICSDateIST(ev.end);
+  const title = `${ev.title} — #GarBha (Bhanupreet & Garvita)`;
+  const details = `${ev.desc}\n\nGoogle Maps: ${ev.maps}`;
+  const location = ev.venue;
+  const params = new URLSearchParams({
+    action: "TEMPLATE",
+    text: title,
+    dates: `${startUtc}/${endUtc}`,
+    details,
+    location
+  });
+  return `https://calendar.google.com/calendar/render?${params.toString()}`;
+}
+
+function escapeICS(str) {
+  return String(str || "")
+    .replace(/\\/g, "\\\\")
+    .replace(/;/g, "\\;")
+    .replace(/,/g, "\\,")
+    .replace(/\n/g, "\\n");
+}
+
+function buildICSContent(eventsArray) {
+  const lines = [
+    "BEGIN:VCALENDAR",
+    "VERSION:2.0",
+    "PRODID:-//GarBha Wedding//Bhanupreet & Garvita//EN",
+    "CALSCALE:GREGORIAN",
+    "METHOD:PUBLISH"
+  ];
+  const nowStamp = new Date().toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
+
+  eventsArray.forEach((ev, idx) => {
+    lines.push(
+      "BEGIN:VEVENT",
+      `UID:garbha-${ev.id || idx}-2027@garbha.wedding`,
+      `DTSTAMP:${nowStamp}`,
+      `DTSTART:${formatICSDateIST(ev.start)}`,
+      `DTEND:${formatICSDateIST(ev.end)}`,
+      `SUMMARY:${escapeICS(`${ev.title} — #GarBha (Bhanupreet & Garvita)`)}`,
+      `DESCRIPTION:${escapeICS(`${ev.desc}\nGoogle Maps: ${ev.maps}`)}`,
+      `LOCATION:${escapeICS(ev.venue)}`,
+      `URL:${ev.maps}`,
+      "END:VEVENT"
+    );
+  });
+
+  lines.push("END:VCALENDAR");
+  return lines.join("\r\n");
+}
+
+function downloadICS(filename, eventsArray) {
+  const content = buildICSContent(eventsArray);
+  const blob = new Blob([content], { type: "text/calendar;charset=utf-8;" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function renderCalendarSection(s) {
+  const grid = document.getElementById("calendar-events-grid");
+  if (!grid) return;
+  const evMap = s.events || DEFAULT_EVENTS;
+
+  grid.innerHTML = FUNCTION_META.map((meta) => {
+    const ev = { ...DEFAULT_EVENTS[meta.id], ...(evMap[meta.id] || {}), id: meta.id };
+    const gcalUrl = buildGoogleCalendarUrl(ev);
+    return `
+      <div class="cal-event-card">
+        <div>
+          <p class="cal-event-day">${esc(ev.day)}</p>
+          <h3 class="cal-event-title">${esc(ev.title)}</h3>
+          <p class="cal-event-venue">${esc(ev.venue)}</p>
+        </div>
+        <div class="cal-event-actions">
+          <a href="${esc(gcalUrl)}" target="_blank" rel="noopener noreferrer" class="pill-btn solid-pill">Google Calendar</a>
+          <button type="button" class="pill-btn" data-ics-single="${esc(meta.id)}">Apple / Outlook (.ICS)</button>
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  grid.querySelectorAll("[data-ics-single]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const id = btn.dataset.icsSingle;
+      const ev = { ...DEFAULT_EVENTS[id], ...((s.events && s.events[id]) || {}), id };
+      downloadICS(`garbha-${id}.ics`, [ev]);
+    });
+  });
+}
+
+const downloadAllIcsBtn = document.getElementById("download-all-ics-btn");
+if (downloadAllIcsBtn) {
+  downloadAllIcsBtn.addEventListener("click", () => {
+    const evMap = currentSettings.events || DEFAULT_EVENTS;
+    const all = FUNCTION_META.map((meta) => ({
+      ...DEFAULT_EVENTS[meta.id],
+      ...(evMap[meta.id] || {}),
+      id: meta.id
+    }));
+    downloadICS("garbha-all-wedding-events.ics", all);
+  });
+}
+
 // Firestore + LocalStorage Settings, Blessings & RSVPs
+function mergeSettings(raw) {
+  const merged = { ...DEFAULT_SETTINGS, ...(raw || {}) };
+  merged.events = {};
+  FUNCTION_META.forEach((meta) => {
+    merged.events[meta.id] = {
+      ...DEFAULT_EVENTS[meta.id],
+      ...((raw && raw.events && raw.events[meta.id]) || {})
+    };
+  });
+  return merged;
+}
+
 function readLocalSettings() {
   try {
-    return { ...DEFAULT_SETTINGS, ...JSON.parse(localStorage.getItem("garbha_settings") || "{}") };
+    return mergeSettings(JSON.parse(localStorage.getItem("garbha_settings") || "{}"));
   } catch {
-    return { ...DEFAULT_SETTINGS };
+    return mergeSettings({});
   }
 }
 
@@ -643,12 +896,102 @@ function toEmbedUrl(raw) {
   return "";
 }
 
-function applySettings(cfg) {
-  const s = { ...DEFAULT_SETTINGS, ...cfg };
-  document.getElementById("live-update-text").textContent = s.liveUpdate || DEFAULT_SETTINGS.liveUpdate;
-  document.getElementById("day1-gallery-link").href = s.day1Gallery || DEFAULT_SETTINGS.day1Gallery;
-  document.getElementById("day2-gallery-link").href = s.day2Gallery || DEFAULT_SETTINGS.day2Gallery;
+function renderFamilyList(ulId, rawLines) {
+  const ul = document.getElementById(ulId);
+  if (!ul) return;
+  const lines = String(rawLines || "")
+    .split("\n")
+    .map((l) => l.trim())
+    .filter(Boolean);
+  ul.innerHTML = lines.map((line) => {
+    const colonIdx = line.indexOf(":");
+    if (colonIdx > 0) {
+      const label = line.slice(0, colonIdx + 1);
+      const val = line.slice(colonIdx + 1).trim();
+      return `<li><strong>${esc(label)}</strong> ${esc(val)}</li>`;
+    }
+    return `<li>${esc(line)}</li>`;
+  }).join("");
+}
 
+function applySettings(cfg) {
+  const s = mergeSettings(cfg);
+  currentSettings = s;
+
+  document.getElementById("live-update-text").textContent = s.liveUpdate;
+  document.getElementById("day1-gallery-link").href = s.day1Gallery;
+  document.getElementById("day2-gallery-link").href = s.day2Gallery;
+
+  // Apply bound text fields
+  const textKeys = [
+    "gateKicker",
+    "heroMeta",
+    "heroNarrative",
+    "countdownSub",
+    "sec_gallery_title",
+    "box_fotoowl_copy",
+    "sec_blessings_title",
+    "sec_rsvp_title",
+    "box_shagun_copy",
+    "sec_fam_title",
+    "fam_groom_kicker",
+    "fam_bride_kicker",
+    "sec_cal_title",
+    "sec_cal_copy",
+    "footer_text"
+  ];
+  textKeys.forEach((key) => {
+    document.querySelectorAll(`[data-bind="${key}"]`).forEach((el) => {
+      el.textContent = s[key] || DEFAULT_SETTINGS[key];
+    });
+  });
+
+  document.querySelectorAll('[data-bind="heroNames"]').forEach((el) => {
+    el.innerHTML = s.heroNames || DEFAULT_SETTINGS.heroNames;
+  });
+
+  renderFamilyList("groom-family-list", s.fam_groom_lines);
+  renderFamilyList("bride-family-list", s.fam_bride_lines);
+
+  // Apply all 8 functions' customizable fields
+  FUNCTION_META.forEach((meta) => {
+    const ev = s.events[meta.id];
+    const spacerEl = document.querySelector(`[data-bind="spacer_${meta.id}"]`);
+    if (spacerEl) {
+      spacerEl.textContent = `${meta.num} • ${ev.title}`;
+    }
+    const dayEl = document.querySelector(`[data-bind="ev_${meta.id}_day"]`);
+    if (dayEl) dayEl.textContent = ev.day;
+
+    const titleEl = document.querySelector(`[data-bind="ev_${meta.id}_title"]`);
+    if (titleEl) titleEl.textContent = ev.title;
+
+    const descEl = document.querySelector(`[data-bind="ev_${meta.id}_desc"]`);
+    if (descEl) descEl.textContent = ev.desc;
+
+    const venueEl = document.querySelector(`[data-bind="ev_${meta.id}_venue"]`);
+    if (venueEl) venueEl.textContent = ev.venue;
+
+    const mapsEl = document.querySelector(`[data-bind-href="ev_${meta.id}_maps"]`);
+    if (mapsEl) mapsEl.href = ev.maps;
+
+    const btnEl = document.querySelector(`[data-bind="ev_${meta.id}_btn"]`);
+    if (btnEl && ev.btn) btnEl.textContent = ev.btn;
+
+    const secEl = document.querySelector(`.function-story[data-event-id="${meta.id}"]`);
+    if (secEl) secEl.dataset.label = ev.title;
+  });
+
+  // Update countdown target if Sagan start time changed
+  if (s.events.sagan && s.events.sagan.start) {
+    const parsed = new Date(`${s.events.sagan.start}:00+05:30`).getTime();
+    if (!Number.isNaN(parsed)) {
+      countdownTargetTime = parsed;
+      tickCountdown();
+    }
+  }
+
+  // YouTube Live settings
   const ytLink = document.getElementById("yt-watch-link");
   const ytCopy = document.getElementById("yt-status-copy");
   const ytWrap = document.getElementById("yt-embed-wrap");
@@ -673,10 +1016,101 @@ function applySettings(cfg) {
     ytIframe.src = "";
   }
 
+  // Populate Admin form fields
+  populateAdminForm(s);
+  renderCalendarSection(s);
+}
+
+function buildAdminFunctionsEditor() {
+  const container = document.getElementById("admin-functions-editor");
+  if (!container) return;
+  container.innerHTML = FUNCTION_META.map((meta) => `
+    <div class="admin-fn-card">
+      <p class="admin-fn-header">${meta.num} &bull; ${esc(DEFAULT_EVENTS[meta.id].title)}</p>
+      <div class="input-group">
+        <label for="adm-ev-${meta.id}-day">Date &amp; Time Label</label>
+        <input type="text" id="adm-ev-${meta.id}-day" />
+      </div>
+      <div class="input-group">
+        <label for="adm-ev-${meta.id}-title">Function Title</label>
+        <input type="text" id="adm-ev-${meta.id}-title" />
+      </div>
+      <div class="input-group">
+        <label for="adm-ev-${meta.id}-desc">Description</label>
+        <textarea id="adm-ev-${meta.id}-desc" rows="2"></textarea>
+      </div>
+      <div class="input-group">
+        <label for="adm-ev-${meta.id}-venue">Venue Name &amp; Address</label>
+        <input type="text" id="adm-ev-${meta.id}-venue" />
+      </div>
+      <div class="input-group">
+        <label for="adm-ev-${meta.id}-maps">Google Maps URL</label>
+        <input type="url" id="adm-ev-${meta.id}-maps" placeholder="https://maps.app.goo.gl/..." />
+      </div>
+      ${meta.hasBtn ? `
+      <div class="input-group">
+        <label for="adm-ev-${meta.id}-btn">Action Button Text</label>
+        <input type="text" id="adm-ev-${meta.id}-btn" />
+      </div>` : ""}
+      <div class="input-pair">
+        <div class="input-group">
+          <label for="adm-ev-${meta.id}-start">Calendar Start (IST)</label>
+          <input type="datetime-local" id="adm-ev-${meta.id}-start" />
+        </div>
+        <div class="input-group">
+          <label for="adm-ev-${meta.id}-end">Calendar End (IST)</label>
+          <input type="datetime-local" id="adm-ev-${meta.id}-end" />
+        </div>
+      </div>
+    </div>
+  `).join("");
+}
+buildAdminFunctionsEditor();
+
+function populateAdminForm(s) {
   document.getElementById("admin-update-input").value = s.liveUpdate || "";
   document.getElementById("admin-yt-input").value = s.youtubeUrl || "";
   document.getElementById("admin-day1-input").value = s.day1Gallery || "";
   document.getElementById("admin-day2-input").value = s.day2Gallery || "";
+
+  document.getElementById("admin-gate-kicker").value = s.gateKicker || "";
+  document.getElementById("admin-hero-meta").value = s.heroMeta || "";
+  document.getElementById("admin-hero-names").value = s.heroNames || "";
+  document.getElementById("admin-hero-narrative").value = s.heroNarrative || "";
+  document.getElementById("admin-countdown-sub").value = s.countdownSub || "";
+  document.getElementById("admin-gal-title").value = s.sec_gallery_title || "";
+  document.getElementById("admin-fotoowl-copy").value = s.box_fotoowl_copy || "";
+  document.getElementById("admin-blessings-title").value = s.sec_blessings_title || "";
+  document.getElementById("admin-rsvp-title").value = s.sec_rsvp_title || "";
+  document.getElementById("admin-shagun-copy").value = s.box_shagun_copy || "";
+  document.getElementById("admin-cal-title").value = s.sec_cal_title || "";
+  document.getElementById("admin-cal-copy").value = s.sec_cal_copy || "";
+  document.getElementById("admin-fam-title").value = s.sec_fam_title || "";
+  document.getElementById("admin-groom-kicker").value = s.fam_groom_kicker || "";
+  document.getElementById("admin-groom-lines").value = s.fam_groom_lines || "";
+  document.getElementById("admin-bride-kicker").value = s.fam_bride_kicker || "";
+  document.getElementById("admin-bride-lines").value = s.fam_bride_lines || "";
+  document.getElementById("admin-footer-text").value = s.footer_text || "";
+
+  FUNCTION_META.forEach((meta) => {
+    const ev = s.events[meta.id] || DEFAULT_EVENTS[meta.id];
+    const dayInput = document.getElementById(`adm-ev-${meta.id}-day`);
+    if (dayInput) dayInput.value = ev.day || "";
+    const titleInput = document.getElementById(`adm-ev-${meta.id}-title`);
+    if (titleInput) titleInput.value = ev.title || "";
+    const descInput = document.getElementById(`adm-ev-${meta.id}-desc`);
+    if (descInput) descInput.value = ev.desc || "";
+    const venueInput = document.getElementById(`adm-ev-${meta.id}-venue`);
+    if (venueInput) venueInput.value = ev.venue || "";
+    const mapsInput = document.getElementById(`adm-ev-${meta.id}-maps`);
+    if (mapsInput) mapsInput.value = ev.maps || "";
+    const btnInput = document.getElementById(`adm-ev-${meta.id}-btn`);
+    if (btnInput) btnInput.value = ev.btn || "";
+    const startInput = document.getElementById(`adm-ev-${meta.id}-start`);
+    if (startInput) startInput.value = ev.start || "";
+    const endInput = document.getElementById(`adm-ev-${meta.id}-end`);
+    if (endInput) endInput.value = ev.end || "";
+  });
 }
 
 applySettings(readLocalSettings());
@@ -745,8 +1179,9 @@ renderBlessings(JSON.parse(localStorage.getItem("garbha_blessings") || "[]"));
 if (db) {
   onSnapshot(doc(db, "settings", "site"), (snap) => {
     if (snap.exists()) {
-      writeLocalSettings(snap.data());
-      applySettings(snap.data());
+      const merged = mergeSettings(snap.data());
+      writeLocalSettings(merged);
+      applySettings(merged);
     }
   }, () => {});
 
@@ -816,6 +1251,17 @@ document.getElementById("rsvp-form").addEventListener("submit", async (e) => {
   fb.textContent = "RSVP saved.";
 });
 
+// Admin Tabs Switching
+document.querySelectorAll(".admin-tab-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const target = btn.dataset.adminTab;
+    document.querySelectorAll(".admin-tab-btn").forEach((b) => b.classList.toggle("active", b === btn));
+    document.querySelectorAll(".admin-tab-panel").forEach((panel) => {
+      panel.hidden = panel.id !== target;
+    });
+  });
+});
+
 // Admin PIN (5238)
 const pinModal = document.getElementById("pin-modal");
 const adminModal = document.getElementById("admin-modal");
@@ -840,6 +1286,7 @@ document.getElementById("pin-form").addEventListener("submit", (e) => {
   if (pinInput.value.trim() === ADMIN_PIN) {
     pinModal.hidden = true;
     adminModal.hidden = false;
+    populateAdminForm(currentSettings);
     renderAdmin();
   } else {
     pinErr.textContent = "Wrong PIN.";
@@ -847,12 +1294,47 @@ document.getElementById("pin-form").addEventListener("submit", (e) => {
 });
 
 document.getElementById("admin-save-settings").addEventListener("click", async () => {
-  const next = {
+  const updatedEvents = {};
+  FUNCTION_META.forEach((meta) => {
+    const def = DEFAULT_EVENTS[meta.id];
+    updatedEvents[meta.id] = {
+      day: document.getElementById(`adm-ev-${meta.id}-day`)?.value.trim() || def.day,
+      title: document.getElementById(`adm-ev-${meta.id}-title`)?.value.trim() || def.title,
+      desc: document.getElementById(`adm-ev-${meta.id}-desc`)?.value.trim() || def.desc,
+      venue: document.getElementById(`adm-ev-${meta.id}-venue`)?.value.trim() || def.venue,
+      maps: document.getElementById(`adm-ev-${meta.id}-maps`)?.value.trim() || def.maps,
+      btn: meta.hasBtn ? (document.getElementById(`adm-ev-${meta.id}-btn`)?.value.trim() || def.btn) : "",
+      start: document.getElementById(`adm-ev-${meta.id}-start`)?.value || def.start,
+      end: document.getElementById(`adm-ev-${meta.id}-end`)?.value || def.end
+    };
+  });
+
+  const next = mergeSettings({
     liveUpdate: document.getElementById("admin-update-input").value.trim() || DEFAULT_SETTINGS.liveUpdate,
     youtubeUrl: document.getElementById("admin-yt-input").value.trim(),
     day1Gallery: document.getElementById("admin-day1-input").value.trim() || DEFAULT_SETTINGS.day1Gallery,
-    day2Gallery: document.getElementById("admin-day2-input").value.trim() || DEFAULT_SETTINGS.day2Gallery
-  };
+    day2Gallery: document.getElementById("admin-day2-input").value.trim() || DEFAULT_SETTINGS.day2Gallery,
+    gateKicker: document.getElementById("admin-gate-kicker").value.trim() || DEFAULT_SETTINGS.gateKicker,
+    heroMeta: document.getElementById("admin-hero-meta").value.trim() || DEFAULT_SETTINGS.heroMeta,
+    heroNames: document.getElementById("admin-hero-names").value.trim() || DEFAULT_SETTINGS.heroNames,
+    heroNarrative: document.getElementById("admin-hero-narrative").value.trim() || DEFAULT_SETTINGS.heroNarrative,
+    countdownSub: document.getElementById("admin-countdown-sub").value.trim() || DEFAULT_SETTINGS.countdownSub,
+    sec_gallery_title: document.getElementById("admin-gal-title").value.trim() || DEFAULT_SETTINGS.sec_gallery_title,
+    box_fotoowl_copy: document.getElementById("admin-fotoowl-copy").value.trim() || DEFAULT_SETTINGS.box_fotoowl_copy,
+    sec_blessings_title: document.getElementById("admin-blessings-title").value.trim() || DEFAULT_SETTINGS.sec_blessings_title,
+    sec_rsvp_title: document.getElementById("admin-rsvp-title").value.trim() || DEFAULT_SETTINGS.sec_rsvp_title,
+    box_shagun_copy: document.getElementById("admin-shagun-copy").value.trim() || DEFAULT_SETTINGS.box_shagun_copy,
+    sec_cal_title: document.getElementById("admin-cal-title").value.trim() || DEFAULT_SETTINGS.sec_cal_title,
+    sec_cal_copy: document.getElementById("admin-cal-copy").value.trim() || DEFAULT_SETTINGS.sec_cal_copy,
+    sec_fam_title: document.getElementById("admin-fam-title").value.trim() || DEFAULT_SETTINGS.sec_fam_title,
+    fam_groom_kicker: document.getElementById("admin-groom-kicker").value.trim() || DEFAULT_SETTINGS.fam_groom_kicker,
+    fam_groom_lines: document.getElementById("admin-groom-lines").value.trim() || DEFAULT_SETTINGS.fam_groom_lines,
+    fam_bride_kicker: document.getElementById("admin-bride-kicker").value.trim() || DEFAULT_SETTINGS.fam_bride_kicker,
+    fam_bride_lines: document.getElementById("admin-bride-lines").value.trim() || DEFAULT_SETTINGS.fam_bride_lines,
+    footer_text: document.getElementById("admin-footer-text").value.trim() || DEFAULT_SETTINGS.footer_text,
+    events: updatedEvents
+  });
+
   writeLocalSettings(next);
   applySettings(next);
 
@@ -860,11 +1342,26 @@ document.getElementById("admin-save-settings").addEventListener("click", async (
   if (db) {
     try {
       await setDoc(doc(db, "settings", "site"), next, { merge: true });
-      msg.textContent = "Synced live.";
+      msg.textContent = "All changes synced live.";
       return;
     } catch {}
   }
-  msg.textContent = "Saved.";
+  msg.textContent = "All changes saved locally.";
+});
+
+document.getElementById("admin-reset-defaults").addEventListener("click", async () => {
+  const fresh = mergeSettings({});
+  writeLocalSettings(fresh);
+  applySettings(fresh);
+  const msg = document.getElementById("admin-settings-msg");
+  if (db) {
+    try {
+      await setDoc(doc(db, "settings", "site"), fresh);
+      msg.textContent = "Reset to defaults & synced.";
+      return;
+    } catch {}
+  }
+  msg.textContent = "Reset to defaults.";
 });
 
 document.getElementById("admin-export-csv").addEventListener("click", () => {
@@ -936,11 +1433,3 @@ window.addEventListener("resize", () => {
   clearTimeout(petalResizeTimer);
   petalResizeTimer = setTimeout(initRosePetalShower, 250);
 }, { passive: true });
-
-
-
-if (scrollWaxSealBtn) {
-  scrollWaxSealBtn.addEventListener("click", () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  });
-}
